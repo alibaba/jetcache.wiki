@@ -20,39 +20,4 @@ private Cache<Long, UserDO> userCache;
 
 # 默认值
 
-对于以上未定义默认值的参数，如果没有指定，将使用全局定义。例如下面的yml
-```
-jetcache:
-  local:
-    default:
-      type: linkedhashmap
-      limit: 100
-      keyConvertor: fastjson
-      defaultExpireInMillis: 10000
-    myrdb:
-      type: linkedhashmap
-      limit: 200
-      keyConvertor: none
-      defaultExpireInMillis: 20000
-  remote:
-    default:
-      type: tair
-      uri: diamond:///market1-daily?namespace=1010&timeout=100
-      keyConvertor: fastjson
-      valueEncoder: java
-      valueDecoder: java
-      defaultExpireInMillis: 10000
-    myrdb:
-      type: tair
-      uri: diamond:///detail-daily?namespace=175&timeout=100&rdb=true
-      keyConvertor: fastjson
-      valueEncoder: kryo
-      valueDecoder: kryo
-      defaultExpireInMillis: 20000
-```
-如果我们这样定义Cache
-```java
-@CreateCache(area="myrdb",cacheType = CacheType.BOTH)
-private Cache<Long, UserDO> userCache;
-```
-那么这个缓存的localLimit是200，缓存默认超时时间是20秒，本地缓存没有keyConvertor，将使用equals方法来作为key是否相等的判定，远程缓存的keyConvertor是fastjson。
+对于以上未定义默认值的参数，如果没有指定，将使用全局定义。
