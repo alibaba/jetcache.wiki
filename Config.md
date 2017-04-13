@@ -1,0 +1,51 @@
+# 配置说明
+yml配置文件案例（如果没使用springboot，直接配置GlobalCacheConfig，效果是一样的，参考快速入门教程）：
+```
+jetcache:
+  statIntervalMinutes: 15
+  hiddenPackages: com.alibaba
+  local:
+    default:
+      type: caffeine
+      limit: 100
+      keyConvertor: fastjson
+      defaultExpireInMillis: 100000
+    myrdb:
+      type: linkedhashmap
+      limit: 100
+      keyConvertor: none
+      defaultExpireInMillis: 100000
+  remote:
+    default:
+      type: tair
+      uri: diamond:///market1-daily?namespace=1010&timeout=100
+      keyConvertor: fastjson
+      valueEncoder: java
+      valueDecoder: java
+      defaultExpireInMillis: 100000
+    myrdb:
+      type: tair
+      uri: diamond:///detail-daily?namespace=175&timeout=100&rdb=true
+      keyConvertor: fastjson
+      valueEncoder: kryo
+      valueDecoder: kryo
+      defaultExpireInMillis: 100000
+```
+
+配置通用说明如下
+
+| 属性 | 默认值 | 说明 |
+| --- | --- | --- |
+| jetcache.statIntervalMinutes | 0 | 统计间隔，0表示不统计 |
+| jetcache.hiddenPackages | 无 | @Cached和@CreateCache自动生成name的时候，为了不让name太长，hiddenPackages指定的包名前缀被截掉 |
+| jetcache.[local or remote].${area}.type | 无 | 缓存类型。tair、redis为当前支持的远程缓存；linkedhashmap、caffeine为当前支持的本地缓存类型 |
+| jetcache.[local or remote].${area}.keyConvertor | 无 | key转换器，使用方法缓存必须指定keyConvertor，当前只有一个已经实现的keyConvertor：fastjson |
+| jetcache.[local or remote].${area}.valueEncoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
+| jetcache.[local or remote].${area}.valueDecoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
+| jetcache.[local or remote].${area}.limit | 100 | 仅local类型的缓存需要指定，限定每个缓存实例的最大元素。注意是每个缓存实例的限制，而不是全部，比如这里指定100，然后用@CreateCache创建了两个缓存实例（并且注解上没有设置localLimit属性），那么每个缓存实例的限制都是100 |
+| jetcache.[local or remote].${area}.defaultExpireInMillis | 无穷大 | 以毫秒为单位指定超时时间 |
+
+关于缓存的超时时间，有多个地方指定，澄清说明一下：
+1. put等方法上指定了超时时间，则以此时间为准
+1. put等方法上未指定超时时间，使用Cache实例的默认超时时间
+1. Cache实例的默认超时时间，通过在@CreateCache和@Cached上的expire属性指定，如果没有指定，使用yml中对应的area和cacheType的defaultExpireInMillis值，如果仍未指定则是无穷大
