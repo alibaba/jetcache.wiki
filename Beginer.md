@@ -1,0 +1,127 @@
+# POM
+```xml
+<dependency>
+    <groupId>com.alicp.jetcache</groupId>
+    <artifactId>jetcache-starter-tair</artifactId>
+    <version>2.1.2</version>
+</dependency>
+```
+# 创建缓存实例
+通过@CreateCache注解创建一个缓存实例，默认超时时间是100秒
+```java
+@CreateCache(expire = 100)
+private Cache<Long, UserDO> userCache;
+```
+用起来就像map一样
+```java
+UserDO user = userCache.get(123L);
+userCache.put(123L, user);
+userCache.remove(123L);
+```
+
+创建一个两级（内存+远程）的缓存，内存中的元素个数限制在50个。
+```java
+@CreateCache(name = "UserService.userCache", expire = 100, cacheType = CacheType.BOTH, localLimit = 50)
+private Cache<Long, UserDO> userCache;
+```
+name属性不是必须的，但是起个名字是个好习惯。如果同一个area两个@CreateCache的name配置一样，它们生成的Cache将指向同一个实例。
+
+# 创建方法缓存
+使用@Cached方法可以为一个方法添加上缓存。JetCache通过Spring AOP生成代理，来支持缓存功能。注解可以加在接口方法上也可以加在类方法上，但需要保证是个Spring bean。
+```java
+public interface UserService {
+    @Cached(name="UserService.getUserById", expire = 3600)
+    User getUserById(long userId);
+}
+```
+
+# 基本配置
+
+如果使用Spring Boot，可以这样配置
+```java
+@SpringBootApplication
+@EnableMethodCache(basePackages = "com.company.mypackage")
+@EnableCreateCacheAnnotation
+public class MySpringBootApp {
+}
+```
+yml文件配置
+```
+jetcache:
+  statIntervalMinutes: 15
+  local:
+    default:
+      type: linkedhashmap
+      keyConvertor: fastjson
+  remote:
+    default:
+      type: redis
+      keyConvertor: fastjson
+      valueEncoder: java
+      valueDecoder: java
+      poolConfig:
+        minIdle: 5
+        maxIdle: 20
+        maxTotal: 50
+      host: ${redis.host}
+      port: ${redis.port}
+```
+
+# 未使用SpringBoot的配置方式
+
+```
+<dependency>
+    <groupId>com.alicp.jetcache</groupId>
+    <artifactId>jetcache-anno</artifactId>
+    <version>2.1.2</version>
+</dependency>
+```
+
+```java
+@Configuration
+@EnableMethodCache(basePackages = "com.company.mypackage")
+@EnableCreateCacheAnnotation
+public class JetCacheConfig {
+
+    @Bean
+    public Pool<Jedis> pool(){
+        GenericObjectPoolConfig pc = new GenericObjectPoolConfig();
+        pc.setMinIdle(2);
+        pc.setMaxIdle(10);
+        pc.setMaxTotal(10);
+        return new JedisPool(pc, "localhost", 6379);
+    }
+
+    @Bean
+    public SpringConfigProvider springConfigProvider() {
+        return new SpringConfigProvider();
+    }
+
+    @Bean
+    public GlobalCacheConfig config(SpringConfigProvider configProvider, Pool<Jedis> pool){
+        GlobalCacheConfig pc = new GlobalCacheConfig();
+
+        Map localBuilders = new HashMap();
+        EmbeddedCacheBuilder localBuilder = LinkedHashMapCacheBuilder
+                .createLinkedHashMapCacheBuilder()
+                .keyConvertor(FastjsonKeyConvertor.INSTANCE);
+        localBuilders.put(CacheConsts.DEFAULT_AREA, localBuilder);
+
+        Map remoteBuilders = new HashMap();
+        RedisCacheBuilder remoteCacheBuilder = RedisCacheBuilder.createRedisCacheBuilder()
+                   .keyConvertor(FastjsonKeyConvertor.INSTANCE)
+                   .valueEncoder(JavaValueEncoder.INSTANCE)
+                   .valueDecoder(JavaValueDecoder.INSTANCE)
+                   .jedisPool(pool);
+        remoteBuilders.put(CacheConsts.DEFAULT_AREA, remoteCacheBuilder);
+
+        GlobalCacheConfig globalCacheConfig = new GlobalCacheConfig();
+        globalCacheConfig.setConfigProvider(configProvider);
+        globalCacheConfig.setLocalCacheBuilders(localBuilders);
+        globalCacheConfig.setRemoteCacheBuilders(remoteBuilders);
+        globalCacheConfig.setStatIntervalMinutes(15);
+
+        return globalCacheConfig;
+    }
+}
+```
