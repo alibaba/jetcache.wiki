@@ -3,7 +3,7 @@
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-starter-tair</artifactId>
-    <version>2.1.2</version>
+    <version>2.1.3</version>
 </dependency>
 ```
 # 创建缓存实例
@@ -73,7 +73,7 @@ jetcache:
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-anno</artifactId>
-    <version>2.1.2</version>
+    <version>2.1.3</version>
 </dependency>
 ```
 
