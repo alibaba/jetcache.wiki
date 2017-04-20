@@ -22,14 +22,12 @@ jetcache:
       keyConvertor: fastjson
       valueEncoder: java
       valueDecoder: java
-      defaultExpireInMillis: 100000
     myrdb:
       type: tair
       uri: diamond:///detail-daily?namespace=175&timeout=100&rdb=true
       keyConvertor: fastjson
       valueEncoder: kryo
       valueDecoder: kryo
-      defaultExpireInMillis: 100000
 ```
 
 配置通用说明如下
