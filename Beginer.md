@@ -68,7 +68,7 @@ jetcache:
 ```
 
 # 未使用SpringBoot的配置方式
-
+如果没有使用spring boot，可以按下面的方式配置。
 ```
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
