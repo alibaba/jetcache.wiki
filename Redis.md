@@ -13,6 +13,8 @@ jetcache:
         maxTotal: 50
       host: ${redis.host}
       port: ${redis.port}
+      #sentinels: 127.0.0.1:26379 , 127.0.0.1:26380, 127.0.0.1:26381
+      #masterName: mymaster
       defaultExpireInMillis: 10000
 ```
 
