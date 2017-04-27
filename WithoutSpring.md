@@ -28,20 +28,6 @@ Cache<Long, OrderDO> orderCache = RedisCacheBuilder.createRedisCacheBuilder()
                 .buildCache();
 ```
 
-创建TairCache
-```java
-TairManager tairManager = ...
-Cache<Long, OrderDO> orderCache = TairCacheBuilder.createTairCacheBuilder()
-                .keyConvertor(FastjsonKeyConvertor.INSTANCE)
-                .valueEncoder(JavaValueEncoder.INSTANCE)
-                .valueDecoder(JavaValueDecoder.INSTANCE)
-                .tairManager(tairManager)
-                .namespace(123456)
-                .keyPrefix("orderCache")
-                .expireAfterWrite(500, TimeUnit.SECONDS)
-                .buildCache();
-```
-
 # 多级缓存
 通过下面的方式创建多级缓存
 ```java
