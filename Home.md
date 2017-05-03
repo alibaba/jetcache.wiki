@@ -6,8 +6,6 @@ JetCache可以
 1. 支持两级甚至多级缓存
 1. 缓存各个区域的统计
 
-当前最新版本是2.1.4
-
 ## 要求
 JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选，需要1.1.9以上版本。如果不使用注解（仅使用jetcache-core），Spring Framework也是可选的，此时使用方式与Guava/Caffeine cache类似。
 
