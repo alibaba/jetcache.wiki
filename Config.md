@@ -40,6 +40,7 @@ jetcache:
       port: ${redis.port}
 ```
 
+
 配置通用说明如下
 
 | 属性 | 默认值 | 说明 |
@@ -52,6 +53,8 @@ jetcache:
 | jetcache.[local or remote].${area}.valueDecoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
 | jetcache.[local or remote].${area}.limit | 100 | 仅local类型的缓存需要指定，限定每个缓存实例的最大元素。注意是每个缓存实例的限制，而不是全部，比如这里指定100，然后用@CreateCache创建了两个缓存实例（并且注解上没有设置localLimit属性），那么每个缓存实例的限制都是100 |
 | jetcache.[local or remote].${area}.defaultExpireInMillis | 无穷大 | 以毫秒为单位指定超时时间 |
+
+上表中${area}对应@Cached和@CreateCache的area属性，如果注解上没有指定area，默认值是default。
 
 关于缓存的超时时间，有多个地方指定，澄清说明一下：
 1. put等方法上指定了超时时间，则以此时间为准
