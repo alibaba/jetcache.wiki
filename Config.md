@@ -17,17 +17,27 @@ jetcache:
       defaultExpireInMillis: 100000
   remote:
     default:
-      type: tair
-      uri: diamond:///market1-daily?namespace=1010&timeout=100
+      type: redis
       keyConvertor: fastjson
       valueEncoder: java
       valueDecoder: java
+      poolConfig:
+        minIdle: 5
+        maxIdle: 20
+        maxTotal: 50
+      host: ${redis.host}
+      port: ${redis.port}
     myrdb:
-      type: tair
-      uri: diamond:///detail-daily?namespace=175&timeout=100&rdb=true
+      type: redis
       keyConvertor: fastjson
       valueEncoder: kryo
       valueDecoder: kryo
+      poolConfig:
+        minIdle: 5
+        maxIdle: 20
+        maxTotal: 50
+      host: ${redis.host}
+      port: ${redis.port}
 ```
 
 配置通用说明如下
