@@ -28,5 +28,7 @@ JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选�
 * jetcache-core：核心api，完全通过编程来配置操作Cache，不依赖Spring。
 * jetcache-anno：基于Spring提供@Cached和@CreateCache支持。
 * jetcache-redis：使用jedis提供Redis支持。
-* jetcache-starter-redis：Spring Boot方式的Starter，基于Redis。
+* jetcache-redis-luttece（需要JetCache2.2以上版本）：使用luttece提供Redis支持，提供了异步访问缓存的的接口。
+* jetcache-starter-redis：Spring Boot方式的Starter，基于Jedis。
+* jetcache-starter-redis-luttece（需要JetCache2.2以上版本）：Spring Boot方式的Starter，基于Luttece。
 
