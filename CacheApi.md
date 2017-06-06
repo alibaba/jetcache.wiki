@@ -43,7 +43,7 @@ put操作，expire和timeUnit指定了缓存的超时时间，会覆盖缓存的
 AutoReleaseLock tryLock(K key, long expire, TimeUnit timeUnit)
 boolean tryLockAndRun(K key, long expire, TimeUnit timeUnit, Runnable action)
 ```
-非堵塞的尝试获取一个锁，如果对应的key还没有锁，返回一个AutoReleaseLock，否则立即返回空。如果Cache实例是本地的，它是一个本地锁，在本JVM中有效；如果是redis等远程缓存，它是一个不严格的分布式锁。锁的超时时间由expire和timeUnit指定。多级缓存的情况会使用最后一级做tryLock操作。用法如下：
+非堵塞的尝试获取一个锁，如果对应的key还没有锁，返回一个AutoReleaseLock，否则立即返回空。如果Cache实例是本地的，它是一个本地锁，在本JVM中有效；如果是redis等远程缓存，它是一个不十分严格的分布式锁。锁的超时时间由expire和timeUnit指定。多级缓存的情况会使用最后一级做tryLock操作。用法如下：
 ```java
   // 使用try-with-resource方式，可以自动释放锁
   try(AutoReleaseLock lock = cache.tryLock("MyKey",100, TimeUnit.SECONDS)){
@@ -58,11 +58,19 @@ boolean tryLockAndRun(K key, long expire, TimeUnit timeUnit, Runnable action)
     // do something
   };
 ```
-tryLockAndRun内部会在访问远程缓存失败时重试，会自动释放，而且不会释放不属于自己的锁，比你自己做这些要简单。当然，基于远程缓存实现的任何分布式锁都不会是严格的分布式锁，不能和基于ZK或Consul做的锁相比。
+tryLockAndRun内部会在访问远程缓存失败时重试，会自动释放，而且不会释放不属于自己的锁，比你自己做这些要简单。当然，基于远程缓存实现的任何分布式锁都不会是严格的分布式锁，不能和基于ZooKeeper或Consul做的锁相比。
 
 # 大写API
-V get(K key)这样的方法虽然用起来方便，但有功能上的缺陷，当get返回null的时候，无法断定是对应的key不存在，还是访问缓存发生了异常，所以JetCache针对部分操作提供了另外一套API，提供了完整的返回值，例如
+V get(K key)这样的方法虽然用起来方便，但有功能上的缺陷，当get返回null的时候，无法断定是对应的key不存在，还是访问缓存发生了异常，所以JetCache针对部分操作提供了另外一套API，提供了完整的返回值，包括：
 ```java
-CacheGetResult<V> GET(K key)
+CacheGetResult<V> GET(K key);
+MultiGetResult<K, V> GET_ALL(Set<? extends K> keys);
+CacheResult PUT(K key, V value);
+CacheResult PUT(K key, V value, long expireAfterWrite, TimeUnit timeUnit);
+CacheResult PUT_ALL(Map<? extends K, ? extends V> map);
+CacheResult PUT_ALL(Map<? extends K, ? extends V> map, long expireAfterWrite, TimeUnit timeUnit);
+CacheResult REMOVE(K key);
+CacheResult REMOVE_ALL(Set<? extends K> keys);
+CacheResult PUT_IF_ABSENT(K key, V value, long expireAfterWrite, TimeUnit timeUnit);
 ```
-这些方法的特征是方法名为大写，与小写的普通方法对应，提供了完整的返回值，用起来也稍微繁琐一些。详细的大些API列表这里不再详述，可以参考代码提示或源代码。
+这些方法的特征是方法名为大写，与小写的普通方法对应，提供了完整的返回值，用起来也稍微繁琐一些。
