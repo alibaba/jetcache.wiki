@@ -60,6 +60,13 @@ jetcache:
 ```
 然后创建一个App类放在业务包的根下，EnableMethodCache，EnableCreateCacheAnnotation这两个注解分别激活Cached和CreateCache注解，其他和标准的Spring Boot程序是一样的。这个类可以直接main方法运行。
 ```java
+package com.company.mypackage;
+
+import com.alicp.jetcache.anno.config.EnableCreateCacheAnnotation;
+import com.alicp.jetcache.anno.config.EnableMethodCache;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 @SpringBootApplication
 @EnableMethodCache(basePackages = "com.company.mypackage")
 @EnableCreateCacheAnnotation
@@ -68,6 +75,7 @@ public class MySpringBootApp {
         SpringApplication.run(MySpringBootApp.class);
     }
 }
+
 ```
 
 # 未使用SpringBoot的配置方式
@@ -79,8 +87,31 @@ public class MySpringBootApp {
     <version>2.2.0.Beta1</version>
 </dependency>
 ```
-
+配置了这个JetCacheConfig类以后，可以只用@CreateCache和@Cached注解。
 ```java
+package com.company.mypackage;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import com.alicp.jetcache.anno.CacheConsts;
+import com.alicp.jetcache.anno.config.EnableCreateCacheAnnotation;
+import com.alicp.jetcache.anno.config.EnableMethodCache;
+import com.alicp.jetcache.anno.support.GlobalCacheConfig;
+import com.alicp.jetcache.anno.support.SpringConfigProvider;
+import com.alicp.jetcache.embedded.EmbeddedCacheBuilder;
+import com.alicp.jetcache.embedded.LinkedHashMapCacheBuilder;
+import com.alicp.jetcache.redis.RedisCacheBuilder;
+import com.alicp.jetcache.support.FastjsonKeyConvertor;
+import com.alicp.jetcache.support.JavaValueDecoder;
+import com.alicp.jetcache.support.JavaValueEncoder;
+import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import redis.clients.jedis.Jedis;
+import redis.clients.jedis.JedisPool;
+import redis.clients.util.Pool;
+
 @Configuration
 @EnableMethodCache(basePackages = "com.company.mypackage")
 @EnableCreateCacheAnnotation
@@ -102,8 +133,6 @@ public class JetCacheConfig {
 
     @Bean
     public GlobalCacheConfig config(SpringConfigProvider configProvider, Pool<Jedis> pool){
-        GlobalCacheConfig pc = new GlobalCacheConfig();
-
         Map localBuilders = new HashMap();
         EmbeddedCacheBuilder localBuilder = LinkedHashMapCacheBuilder
                 .createLinkedHashMapCacheBuilder()
@@ -112,10 +141,10 @@ public class JetCacheConfig {
 
         Map remoteBuilders = new HashMap();
         RedisCacheBuilder remoteCacheBuilder = RedisCacheBuilder.createRedisCacheBuilder()
-                   .keyConvertor(FastjsonKeyConvertor.INSTANCE)
-                   .valueEncoder(JavaValueEncoder.INSTANCE)
-                   .valueDecoder(JavaValueDecoder.INSTANCE)
-                   .jedisPool(pool);
+                .keyConvertor(FastjsonKeyConvertor.INSTANCE)
+                .valueEncoder(JavaValueEncoder.INSTANCE)
+                .valueDecoder(JavaValueDecoder.INSTANCE)
+                .jedisPool(pool);
         remoteBuilders.put(CacheConsts.DEFAULT_AREA, remoteCacheBuilder);
 
         GlobalCacheConfig globalCacheConfig = new GlobalCacheConfig();
@@ -127,4 +156,5 @@ public class JetCacheConfig {
         return globalCacheConfig;
     }
 }
+
 ```
