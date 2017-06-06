@@ -5,7 +5,7 @@ JetCache2.0的核心是com.alicp.jetcache.Cache接口，它提供了部分类似
 1. 希望比JSR107更加易用。
 
 
-# JSR107 API
+# JSR107 style API
 以下是Cache接口中和JSR107的javax.cache.Cache接口一致的方法，除了不会抛出异常，这些方法的签名和行为和JSR107都是一样的。
 ```java
 V get(K key)
@@ -18,7 +18,7 @@ void putAll(Map<? extends K,? extends V> map)
 void removeAll(Set<? extends K> keys)
 ```
 
-# 特有API
+# JetCache特有API
 ```java
 V computeIfAbsent(K key, Function<K, V> loader)
 ```
