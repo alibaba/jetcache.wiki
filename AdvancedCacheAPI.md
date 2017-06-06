@@ -16,9 +16,28 @@ future.thenRun(r -> {
     }
 });
 ```
-以上代码将会在缓存操作异步完成后，在完成异步操作的线程中调用thenRun中指定的回调。CompletionStage是Java8新增的功能，如果对此不太熟悉可以先查阅相关的文档。需要注意的是，既然已经选择了异步的开发方式，在回调中不能调用堵塞方法，以免堵塞其他的线程（回调方法很可能是在event loop线程中进行的）。
+以上代码将会在缓存操作异步完成后，在完成异步操作的线程中调用thenRun中指定的回调。CompletionStage是Java8新增的功能，如果对此不太熟悉可以先查阅相关的文档。需要注意的是，既然已经选择了异步的开发方式，在回调中不能调用堵塞方法，以免堵塞其他的线程（回调方法很可能是在event loop线程中执行的）。
 
 部分小写的api不需要任何修改，就可以直接享受到异步开发的好处。比如put和remove方法，由于Cache接口的put和remove方法并没有返回值，所以此时put和remove就直接优化成异步调用，能够减少RT；而get方法由于需要取返回值，所以仍然会堵塞。
 # 自动load（read through）
+LoadingCache类提供了自动load的功能，它是一个包装，基于decorator模式，也实现了Cache接口。如果CacheBuilder指定了loader，那么buildCache返回的Cache实例就是经过LoadingCache包装过的。例如：
+```
+Cache<Long,UserDO> userCache = LinkedHashMapCacheBuilder.createLinkedHashMapCacheBuilder()
+                .loader(key -> loadUserFromDatabase(key))
+                .buildCache();
+```
+LoadingCache的get和getAll方法，在缓存未命中的情况下，会调用loader，如果loader抛出一场，get和getAll会抛出CacheInvokeException。**需要注意的是，GET、GET_ALL这类大写API只纯粹访问缓存，不会调用loader。**
+
+非常不幸，注解的属性只能是常量，所以我们没有办法在CreateCache注解中指定loader，不过我们可以这样：
+```java
+@CreateCache
+private Cache<Long,UserDO> userCache;
+
+@PostConstruct
+public void init(){
+    userCache.config().setLoader(this::loadUserFromDatabase);
+}
+```
+@CreateCache总是初始化一个经过LoadingCache包装的Cache，直接在config中设置loader，实时生效。
 # 自动刷新缓存
 # 统计
