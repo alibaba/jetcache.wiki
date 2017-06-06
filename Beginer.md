@@ -58,7 +58,7 @@ jetcache:
       host: 127.0.0.1
       port: 6379
 ```
-然后一个App类，EnableMethodCache，EnableCreateCacheAnnotation这两个注解分别激活Cached和CreateCache注解，其他的方式和标准的Spring Boot程序是一样的。这个类可以直接main方法运行。
+然后创建一个App类放在业务包的根下，EnableMethodCache，EnableCreateCacheAnnotation这两个注解分别激活Cached和CreateCache注解，其他和标准的Spring Boot程序是一样的。这个类可以直接main方法运行。
 ```java
 @SpringBootApplication
 @EnableMethodCache(basePackages = "com.company.mypackage")
