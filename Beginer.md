@@ -3,7 +3,7 @@
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-starter-redis</artifactId>
-    <version>2.1.5</version>
+    <version>2.2.0.Beta1</version>
 </dependency>
 ```
 # 创建缓存实例
@@ -24,7 +24,7 @@ userCache.remove(123L);
 @CreateCache(name = "UserService.userCache", expire = 100, cacheType = CacheType.BOTH, localLimit = 50)
 private Cache<Long, UserDO> userCache;
 ```
-name属性不是必须的，但是起个名字是个好习惯。如果同一个area两个@CreateCache的name配置一样，它们生成的Cache将指向同一个实例。
+name属性不是必须的，但是起个名字是个好习惯，展示统计数据的使用，会使用这个名字。如果同一个area两个@CreateCache的name配置一样，它们生成的Cache将指向同一个实例。
 
 # 创建方法缓存
 使用@Cached方法可以为一个方法添加上缓存。JetCache通过Spring AOP生成代理，来支持缓存功能。注解可以加在接口方法上也可以加在类方法上，但需要保证是个Spring bean。
@@ -37,15 +37,7 @@ public interface UserService {
 
 # 基本配置
 
-如果使用Spring Boot，可以这样配置
-```java
-@SpringBootApplication
-@EnableMethodCache(basePackages = "com.company.mypackage")
-@EnableCreateCacheAnnotation
-public class MySpringBootApp {
-}
-```
-yml文件配置
+如果使用Spring Boot，可以按如下的方式配置。首先，配置一个spring boot风格的application.yml文件，把他放到资源目录中
 ```
 jetcache:
   statIntervalMinutes: 15
@@ -63,8 +55,19 @@ jetcache:
         minIdle: 5
         maxIdle: 20
         maxTotal: 50
-      host: ${redis.host}
-      port: ${redis.port}
+      host: 127.0.0.1
+      port: 6379
+```
+然后一个App类，EnableMethodCache，EnableCreateCacheAnnotation这两个注解分别激活Cached和CreateCache注解，其他的方式和标准的Spring Boot程序是一样的。这个类可以直接main方法运行。
+```java
+@SpringBootApplication
+@EnableMethodCache(basePackages = "com.company.mypackage")
+@EnableCreateCacheAnnotation
+public class MySpringBootApp {
+    public static void main(String[] args) {
+        SpringApplication.run(MySpringBootApp.class);
+    }
+}
 ```
 
 # 未使用SpringBoot的配置方式
@@ -73,7 +76,7 @@ jetcache:
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-anno</artifactId>
-    <version>2.1.5</version>
+    <version>2.2.0.Beta1</version>
 </dependency>
 ```
 
