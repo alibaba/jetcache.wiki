@@ -76,9 +76,13 @@ CacheResult PUT_IF_ABSENT(K key, V value, long expireAfterWrite, TimeUnit timeUn
 这些方法的特征是方法名为大写，与小写的普通方法对应，提供了完整的返回值，用起来也稍微繁琐一些。例如：
 ```java
 CacheGetResult<OrderDO> r = cache.GET(orderId);
-if(r.isSuccess()){
+if( r.isSuccess() ){
     OrderDO order = r.getValue();
-}else{
-    System.out.println("load order " + orderId + " failed");
+} else if (r.getResultCode() == CacheResultCode.NOT_EXISTS) {
+    System.out.println("cache miss:" + orderId);
+} else if(r.getResultCode() == CacheResultCode.EXPIRED) {
+    System.out.println("cache expired:" + orderId));
+} else {
+    System.out.println("cache get error:" + orderId);
 }
 ```
