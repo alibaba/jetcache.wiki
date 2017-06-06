@@ -5,6 +5,8 @@ JetCache可以
 1. 通过注解方式为方法增加并配置缓存
 1. 支持两级甚至多级缓存
 1. 缓存各个区域的统计
+1. 自动刷新（2.2）
+1. 异步接口（2.2，使用redis的luttece客户端）
 
 ## 要求
 JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选，需要1.1.9以上版本。如果不使用注解（仅使用jetcache-core），Spring Framework也是可选的，此时使用方式与Guava/Caffeine cache类似。
