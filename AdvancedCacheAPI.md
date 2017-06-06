@@ -21,7 +21,7 @@ future.thenRun(r -> {
 部分小写的api不需要任何修改，就可以直接享受到异步开发的好处。比如put和remove方法，由于Cache接口的put和remove方法并没有返回值，所以此时put和remove就直接优化成异步调用，能够减少RT；而get方法由于需要取返回值，所以仍然会堵塞。
 # 自动load（read through）
 LoadingCache类提供了自动load的功能，它是一个包装，基于decorator模式，也实现了Cache接口。如果CacheBuilder指定了loader，那么buildCache返回的Cache实例就是经过LoadingCache包装过的。例如：
-```
+```java
 Cache<Long,UserDO> userCache = LinkedHashMapCacheBuilder.createLinkedHashMapCacheBuilder()
                 .loader(key -> loadUserFromDatabase(key))
                 .buildCache();
@@ -38,6 +38,28 @@ public void init(){
     userCache.config().setLoader(this::loadUserFromDatabase);
 }
 ```
-@CreateCache总是初始化一个经过LoadingCache包装的Cache，直接在config中设置loader，实时生效。
+@CreateCache总是初始化一个经过LoadingCache包装的Cache，直接在config中设置loader，可以实时生效。
+
 # 自动刷新缓存
+与自动load类似，RefreshCache基于decorator模式提供了自动刷新的缓存的能力，目的是为了防止缓存失效时造成的雪崩效应打爆数据库。同时设置了loader和refreshPolicy的时候，CacheBuilder的buildCache返回的Cache实例经过了RefreshCache的包装。
+```java
+Cache<String, Long> orderSumCache = LinkedHashMapCacheBuilder.createLinkedHashMapCacheBuilder()
+                .loader(key -> loadOrderSumFromDatabase(key))
+                .refreshPolicy(RefreshPolicy.newPolicy(1, TimeUnit.MINUTES).stopRefreshAfterLastAccess(30, TimeUnit.MINUTES))
+                .buildCache();
+```
+对一些key比较少，实时性要求不高，加载开销非常大的缓存场景，适合使用自动刷新。上面的代码指定每分钟刷新一次，30分钟如果没有访问就停止刷新。如果缓存是redis或者多级缓存最后一级是redis，缓存加载行为是全局唯一的，也就是说不管有多少台服务器，同时只有一个服务器在刷新，这是通过tryLock实现的，目的是为了降低后端的加载负担。
+
+与LoadingCache一样，使用@CreateCache时，我们需要这样来添加自动刷新功能
+```java
+@CreateCache
+private Cache<String, Long> orderSumCache;
+
+@PostConstruct
+public void init(){
+    userCache.config().setLoader(this::loadOrderSumFromDatabase);
+    userCache.config().setRefreshPolicy(RefreshPolicy.newPolicy(1, TimeUnit.MINUTES).stopRefreshAfterLastAccess(30, TimeUnit.MINUTES));
+}
+```
+
 # 统计
