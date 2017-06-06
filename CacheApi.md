@@ -73,4 +73,12 @@ CacheResult REMOVE(K key);
 CacheResult REMOVE_ALL(Set<? extends K> keys);
 CacheResult PUT_IF_ABSENT(K key, V value, long expireAfterWrite, TimeUnit timeUnit);
 ```
-这些方法的特征是方法名为大写，与小写的普通方法对应，提供了完整的返回值，用起来也稍微繁琐一些。
+这些方法的特征是方法名为大写，与小写的普通方法对应，提供了完整的返回值，用起来也稍微繁琐一些。例如：
+```java
+CacheGetResult<OrderDO> r = cache.GET(orderId);
+if(r.isSuccess()){
+    OrderDO order = r.getValue();
+}else{
+    System.out.println("load order " + orderId + " failed");
+}
+```
