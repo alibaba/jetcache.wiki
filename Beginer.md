@@ -2,7 +2,7 @@
 ```xml
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
-    <artifactId>jetcache-starter-tair</artifactId>
+    <artifactId>jetcache-starter-redis</artifactId>
     <version>2.1.5</version>
 </dependency>
 ```
