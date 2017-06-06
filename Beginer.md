@@ -79,11 +79,16 @@ public class MySpringBootApp {
 ```
 
 # 未使用SpringBoot的配置方式
-如果没有使用spring boot，可以按下面的方式配置。
+如果没有使用spring boot，可以按下面的方式配置（这里使用jedis客户端连接redis为例）。
 ```
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-anno</artifactId>
+    <version>2.2.0.Beta1</version>
+</dependency>
+<dependency>
+    <groupId>com.alicp.jetcache</groupId>
+    <artifactId>jetcache-redis</artifactId>
     <version>2.2.0.Beta1</version>
 </dependency>
 ```
