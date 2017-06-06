@@ -1,11 +1,3 @@
-# POM
-```xml
-<dependency>
-    <groupId>com.alicp.jetcache</groupId>
-    <artifactId>jetcache-starter-redis</artifactId>
-    <version>2.2.0.Beta1</version>
-</dependency>
-```
 # 创建缓存实例
 通过@CreateCache注解创建一个缓存实例，默认超时时间是100秒
 ```java
@@ -35,9 +27,18 @@ public interface UserService {
 }
 ```
 
-# 基本配置
+# 基本配置（使用Spring Boot）
 
-如果使用Spring Boot，可以按如下的方式配置。首先，配置一个spring boot风格的application.yml文件，把他放到资源目录中
+如果使用Spring Boot，可以按如下的方式配置。
+# POM
+```xml
+<dependency>
+    <groupId>com.alicp.jetcache</groupId>
+    <artifactId>jetcache-starter-redis</artifactId>
+    <version>2.2.0.Beta1</version>
+</dependency>
+```
+配置一个spring boot风格的application.yml文件，把他放到资源目录中
 ```
 jetcache:
   statIntervalMinutes: 15
@@ -163,3 +164,6 @@ public class JetCacheConfig {
 }
 
 ```
+
+# 进一步阅读
+@CreateCache的详细使用说明可以看[这里](CreateCache)，使用@CacheCache创建的Cache接口，它的API可以看[这里](CacheApi)。@Cached注解的详细使用看[这里](Cached)
