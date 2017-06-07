@@ -12,7 +12,7 @@ JetCache可以
 JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选，需要1.1.9以上版本。如果不使用注解（仅使用jetcache-core），Spring Framework也是可选的，此时使用方式与Guava/Caffeine cache类似。
 
 ## 文档目录
-* [快速入门](Beginer)
+* [快速入门](GettingStarted)
 * [基本CacheAPI](CacheAPI)
 * [通过@CreateCache注解实例化缓存](CreateCache)
 * [通过@Cached注解实现方法缓存](Cached)
