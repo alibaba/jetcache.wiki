@@ -49,7 +49,7 @@ Cache multiLevelCache = new MultiLevelCache(memoryCache, redisCache);
 ```java
 Cache orderCache = ...
 CacheMonitor orderCacheMonitor = new DefaultCacheMonitor("OrderCache");
-orderCache.config().getMonitors().add(orderCacheMonitor); // jetcache 2.2+
+orderCache.config().getMonitors().add(orderCacheMonitor); // jetcache 2.2+, or call builder.addMonitor() before buildCache()
 // Cache<Long, Order> monitedOrderCache = new MonitoredCache(orderCache, orderCacheMonitor); //before jetcache 2.2
 int resetTime = 1;
 boolean verboseLog = false;
