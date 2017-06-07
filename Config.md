@@ -10,7 +10,7 @@ jetcache:
       limit: 100
       keyConvertor: fastjson
       defaultExpireInMillis: 100000
-    myrdb:
+    otherArea:
       type: linkedhashmap
       limit: 100
       keyConvertor: none
@@ -27,7 +27,7 @@ jetcache:
         maxTotal: 50
       host: ${redis.host}
       port: ${redis.port}
-    myrdb:
+    otherArea:
       type: redis
       keyConvertor: fastjson
       valueEncoder: kryo
