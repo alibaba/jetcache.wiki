@@ -1,6 +1,4 @@
-JetCache2版本的@Cached和@CreateCache等注解都是基于Spring4.X版本实现的，Spring3的支持暂时还没有做（如果非要做应该也可以，可能会需要拉一个专门的独立分支）。
-
-在没有Spring支持的情况下，注解将不能使用。但是可以直接使用JetCache的API来创建、管理、监控Cache，多级缓存也可以使用。
+JetCache2版本的@Cached和@CreateCache等注解都是基于Spring4.X版本实现的，在没有Spring支持的情况下，注解将不能使用。但是可以直接使用JetCache的API来创建、管理、监控Cache，多级缓存也可以使用。
 
 # 创建缓存
 创建缓存的操作类似guava/caffeine cache，例如下面的代码创建基于内存的LinkedHashMapCache：
@@ -29,13 +27,22 @@ Cache<Long, OrderDO> orderCache = RedisCacheBuilder.createRedisCacheBuilder()
 ```
 
 # 多级缓存
-通过下面的方式创建多级缓存
+在2.2以后通过下面的方式创建多级缓存：
+```java
+Cache multiLevelCache = MultiLevelCacheBuilder.createMultiLevelCacheBuilder()
+      .addCache(memoryCache, redisCache)
+      .expireAfterWrite(100, TimeUnit.SECONDS)
+      .buildCache();
+```
+实际上，使用MultiLevelCache可以创建多级缓存，它的构造函数接收的是一个Cache数组（可变参数）。
+
+如果是2.2之前的版本：
 ```java
 Cache memoryCache = ...
 Cache redisCache = ...
 Cache multiLevelCache = new MultiLevelCache(memoryCache, redisCache);
 ```
-实际上，使用MultiLevelCache可以创建多级缓存，它的构造函数接收的是一个Cache数组（可变参数）。
+
 
 # 监控统计
 如果要对Cache进行监控统计：
