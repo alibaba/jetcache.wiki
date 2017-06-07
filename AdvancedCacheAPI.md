@@ -41,7 +41,7 @@ public void init(){
 @CreateCache总是初始化一个经过LoadingCache包装的Cache，直接在config中设置loader，可以实时生效。
 
 # 自动刷新缓存
-与自动load类似，RefreshCache基于decorator模式提供了自动刷新的缓存的能力，目的是为了防止缓存失效时造成的雪崩效应打爆数据库。同时设置了loader和refreshPolicy的时候，CacheBuilder的buildCache返回的Cache实例经过了RefreshCache的包装。
+从JetCache2.2版本开始，RefreshCache基于decorator模式提供了自动刷新的缓存的能力，目的是为了防止缓存失效时造成的雪崩效应打爆数据库。同时设置了loader和refreshPolicy的时候，CacheBuilder的buildCache方法返回的Cache实例经过了RefreshCache的包装。
 ```java
 RefreshPolicy policy = RefreshPolicy.newPolicy(1, TimeUnit.MINUTES)
                 .stopRefreshAfterLastAccess(30, TimeUnit.MINUTES);
