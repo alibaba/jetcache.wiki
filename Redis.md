@@ -1,6 +1,9 @@
-使用spring boot，依赖com.alicp.jetcache:jetcache-starter-redis，否则依赖com.alicp.jetcache:jetcache-redis
+redis有多个java版本的客户端，JetCache以前使用jedis客户端访问redis。从JetCache2.2版本开始，增加了对luttece客户端的支持，jetcache的luttece支持提供了异步操作和redis集群支持。
 
-# YML配置
+# Jedis支持
+如果选用jedis访问redis，对应的maven artifact是jetcache-redis和jetcache-starter-redis(spring boot)。
+## spring boot环境下的jedis支持
+application.yml文件如下：
 ```
 jetcache: 
   remote:
@@ -17,7 +20,6 @@ jetcache:
       #masterName: mymaster
 ```
 
-# 获取JedisPool
 如果需要直接操作JedisPool，可以通过以下方式获取
 ```java
         @Bean(name = "defaultPool")
@@ -33,7 +35,7 @@ private JedisPool defaultPool;
 ```
 
 
-# Builder API
+## Builder API
 如果不通过@CreateCache和@Cached注解，可以通过下面的方式创建RedisCache。通过注解创建的缓存会自动设置keyPrefix，这里是手工创建缓存，对于远程缓存需要设置keyPrefix属性，以免不同Cache实例的key发生冲突。
 ```java
         GenericObjectPoolConfig pc = new GenericObjectPoolConfig();
@@ -52,7 +54,7 @@ private JedisPool defaultPool;
                 .buildCache();
 ```
 
-# 常见问题
+## 常见问题
 如果遇到这个错误
 ```
 java.lang.NoSuchMethodError: redis.clients.jedis.JedisPool.<init>(Lorg/apache/commons/pool2/impl/GenericObjectPoolConfig;Ljava/lang/String;IILjava/lang/String;ILjava/lang/String;Z)V
@@ -65,3 +67,6 @@ java.lang.NoSuchMethodError: redis.clients.jedis.JedisPool.<init>(Lorg/apache/co
     <version>2.9.0</version>
 </dependency>
 ```
+
+# luttece支持
+使用luttece访问redis，对应的maven artifact是jetcache-redis-luttece和jetcache-starter-redis-luttece。
