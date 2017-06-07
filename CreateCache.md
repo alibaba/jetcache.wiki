@@ -12,7 +12,8 @@ private Cache<Long, UserDO> userCache;
 | --- | --- | --- |
 |area|“default”|如果在配置中配置了多个缓存area，在这里指定使用哪个area|
 |name|未定义|指定缓存的名称，不是必须的，如果没有指定，会使用类名+方法名。name会被用于远程缓存的key前缀。另外在统计中，一个简短有意义的名字会提高可读性|
-|expire|未定义|该Cache实例的默认超时时间定义，单位是秒。）|
+|expire|未定义|该Cache实例的默认超时时间定义，没有定义的时候会使用全局默认值，如果全局默认值没有定义，则默认为无穷大|
+|timeUnit|TimeUnit.SECONDS|指定expire的单位|
 |cacheType|CacheType.REMOTE|缓存的类型，包括CacheType.REMOTE、CacheType.LOCAL、CacheType.BOTH。如果定义为BOTH，会使用LOCAL和REMOTE组合成两级缓存|
 |localLimit|未定义|如果cacheType为LOCAL或BOTH，这个参数指定本地缓存的最大元素数量，以控制内存占用。|
 |serialPolicy|未定义|指定远程缓存的序列化方式。可选值为SerialPolicy.JAVA和SerialPolicy.KRYO。|
@@ -20,4 +21,4 @@ private Cache<Long, UserDO> userCache;
 
 # 默认值
 
-对于以上未定义默认值的参数，如果没有指定，将使用全局定义。
+对于以上未定义默认值的参数，如果没有指定，将使用yml中指定的全局定义，请参考[配置说明](Config)。
