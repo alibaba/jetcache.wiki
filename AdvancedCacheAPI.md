@@ -28,7 +28,7 @@ Cache<Long,UserDO> userCache = LinkedHashMapCacheBuilder.createLinkedHashMapCach
 ```
 LoadingCache的get和getAll方法，在缓存未命中的情况下，会调用loader，如果loader抛出一场，get和getAll会抛出CacheInvokeException。**需要注意的是，GET、GET_ALL这类大写API只纯粹访问缓存，不会调用loader。**
 
-非常不幸，注解的属性只能是常量，所以我们没有办法在CreateCache注解中指定loader，不过我们可以这样：
+非常不幸，注解的属性只能是常量，所以没有办法在CreateCache注解中指定loader，不过我们可以这样：
 ```java
 @CreateCache
 private Cache<Long,UserDO> userCache;
@@ -43,9 +43,12 @@ public void init(){
 # 自动刷新缓存
 与自动load类似，RefreshCache基于decorator模式提供了自动刷新的缓存的能力，目的是为了防止缓存失效时造成的雪崩效应打爆数据库。同时设置了loader和refreshPolicy的时候，CacheBuilder的buildCache返回的Cache实例经过了RefreshCache的包装。
 ```java
-Cache<String, Long> orderSumCache = LinkedHashMapCacheBuilder.createLinkedHashMapCacheBuilder()
+RefreshPolicy policy = RefreshPolicy.newPolicy(1, TimeUnit.MINUTES)
+                .stopRefreshAfterLastAccess(30, TimeUnit.MINUTES);
+Cache<String, Long> orderSumCache = LinkedHashMapCacheBuilder
+                .createLinkedHashMapCacheBuilder()
                 .loader(key -> loadOrderSumFromDatabase(key))
-                .refreshPolicy(RefreshPolicy.newPolicy(1, TimeUnit.MINUTES).stopRefreshAfterLastAccess(30, TimeUnit.MINUTES))
+                .refreshPolicy(policy)
                 .buildCache();
 ```
 对一些key比较少，实时性要求不高，加载开销非常大的缓存场景，适合使用自动刷新。上面的代码指定每分钟刷新一次，30分钟如果没有访问就停止刷新。如果缓存是redis或者多级缓存最后一级是redis，缓存加载行为是全局唯一的，也就是说不管有多少台服务器，同时只有一个服务器在刷新，这是通过tryLock实现的，目的是为了降低后端的加载负担。
@@ -57,8 +60,10 @@ private Cache<String, Long> orderSumCache;
 
 @PostConstruct
 public void init(){
+    RefreshPolicy policy = RefreshPolicy.newPolicy(1, TimeUnit.MINUTES)
+                          .stopRefreshAfterLastAccess(30, TimeUnit.MINUTES);
     userCache.config().setLoader(this::loadOrderSumFromDatabase);
-    userCache.config().setRefreshPolicy(RefreshPolicy.newPolicy(1, TimeUnit.MINUTES).stopRefreshAfterLastAccess(30, TimeUnit.MINUTES));
+    userCache.config().setRefreshPolicy();
 }
 ```
 
