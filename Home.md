@@ -13,7 +13,7 @@ JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选�
 
 ## 文档目录
 * [快速入门](Beginer)
-* [基本CacheAPI](CacheApi)
+* [基本CacheAPI](CacheAPI)
 * [通过@CreateCache注解实例化缓存](CreateCache)
 * [通过@Cached注解实现方法缓存](Cached)
 * [配置详解](Config)
