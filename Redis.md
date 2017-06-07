@@ -34,6 +34,49 @@ public JedisPoolFactory defaultPool() {
 private JedisPool defaultPool;
 ```
 
+## 不使用spring boot
+```java
+@Configuration
+@EnableMethodCache(basePackages = "com.company.mypackage")
+@EnableCreateCacheAnnotation
+public class JetCacheConfig {
+
+    @Bean
+    public Pool<Jedis> pool(){
+        // build jedis pool ...
+    }
+
+    @Bean
+    public SpringConfigProvider springConfigProvider() {
+        return new SpringConfigProvider();
+    }
+
+    @Bean
+    public GlobalCacheConfig config(SpringConfigProvider configProvider, Pool<Jedis> pool){
+        Map localBuilders = new HashMap();
+        EmbeddedCacheBuilder localBuilder = LinkedHashMapCacheBuilder
+                .createLinkedHashMapCacheBuilder()
+                .keyConvertor(FastjsonKeyConvertor.INSTANCE);
+        localBuilders.put(CacheConsts.DEFAULT_AREA, localBuilder);
+
+        Map remoteBuilders = new HashMap();
+        RedisCacheBuilder remoteCacheBuilder = RedisCacheBuilder.createRedisCacheBuilder()
+                .keyConvertor(FastjsonKeyConvertor.INSTANCE)
+                .valueEncoder(JavaValueEncoder.INSTANCE)
+                .valueDecoder(JavaValueDecoder.INSTANCE)
+                .jedisPool(pool);
+        remoteBuilders.put(CacheConsts.DEFAULT_AREA, remoteCacheBuilder);
+
+        GlobalCacheConfig globalCacheConfig = new GlobalCacheConfig();
+        globalCacheConfig.setConfigProvider(configProvider);
+        globalCacheConfig.setLocalCacheBuilders(localBuilders);
+        globalCacheConfig.setRemoteCacheBuilders(remoteBuilders);
+        globalCacheConfig.setStatIntervalMinutes(15);
+
+        return globalCacheConfig;
+    }
+}
+```
 
 ## Builder API
 如果不通过@CreateCache和@Cached注解，可以通过下面的方式创建RedisCache。通过注解创建的缓存会自动设置keyPrefix，这里是手工创建缓存，对于远程缓存需要设置keyPrefix属性，以免不同Cache实例的key发生冲突。
