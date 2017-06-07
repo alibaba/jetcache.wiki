@@ -85,3 +85,18 @@ public class JetCacheConfig {
     }
 }
 ```
+
+# builder API
+如果不通过@CreateCache和@Cached注解，可以通过下面的方式创建Cache。通过注解创建的缓存会自动设置keyPrefix，这里是手工创建缓存，对于远程缓存需要设置keyPrefix属性，以免不同Cache实例的key发生冲突。
+```java
+RedisClient client = RedisClient.create("redis://127.0.0.1");
+
+Cache<Long,OrderDO> orderCache = RedisLutteceCacheBuilder.createRedisLutteceCacheBuilder()
+                .keyConvertor(FastjsonKeyConvertor.INSTANCE)
+                .valueEncoder(JavaValueEncoder.INSTANCE)
+                .valueDecoder(JavaValueDecoder.INSTANCE)
+                .redisClient(client)
+                .keyPrefix("orderCache")
+                .expireAfterWrite(200, TimeUnit.SECONDS)
+                .buildCache();
+```
