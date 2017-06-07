@@ -28,4 +28,4 @@ public interface UserService {
 |enabled|true|是否激活缓存。例如某个dao方法上加缓存注解，由于某些调用场景下不能有缓存，所以可以设置enabled为false，正常调用不会使用缓存，在需要的地方可使用CacheContext.enableCache在回调中激活缓存，缓存激活的标记在ThreadLocal上，该标记被设置后，所有enable=false的缓存都被激活|
 |cacheNullValue|false|当方法返回值为null的时候是否要缓存|
 
-对于以上未定义默认值的参数，如果没有指定，将使用yml中指定的全局定义，请参考配置说明。
+对于以上未定义默认值的参数，如果没有指定，将使用yml中指定的全局定义，请参考[配置说明](Config)。
