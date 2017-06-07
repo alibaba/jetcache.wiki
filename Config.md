@@ -47,12 +47,13 @@ jetcache:
 | --- | --- | --- |
 | jetcache.statIntervalMinutes | 0 | 统计间隔，0表示不统计 |
 | jetcache.hiddenPackages | 无 | @Cached和@CreateCache自动生成name的时候，为了不让name太长，hiddenPackages指定的包名前缀被截掉 |
-| jetcache.[local or remote].${area}.type | 无 | 缓存类型。tair、redis为当前支持的远程缓存；linkedhashmap、caffeine为当前支持的本地缓存类型 |
-| jetcache.[local or remote].${area}.keyConvertor | 无 | key转换器，使用方法缓存必须指定keyConvertor，当前只有一个已经实现的keyConvertor：fastjson |
-| jetcache.[local or remote].${area}.valueEncoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
-| jetcache.[local or remote].${area}.valueDecoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
-| jetcache.[local or remote].${area}.limit | 100 | 仅local类型的缓存需要指定，限定每个缓存实例的最大元素。注意是每个缓存实例的限制，而不是全部，比如这里指定100，然后用@CreateCache创建了两个缓存实例（并且注解上没有设置localLimit属性），那么每个缓存实例的限制都是100 |
-| jetcache.[local or remote].${area}.defaultExpireInMillis | 无穷大 | 以毫秒为单位指定超时时间 |
+| jetcache.[local\|remote].${area}.type | 无 | 缓存类型。tair、redis为当前支持的远程缓存；linkedhashmap、caffeine为当前支持的本地缓存类型 |
+| jetcache.[local\|remote].${area}.keyConvertor | 无 | key转换器，使用方法缓存必须指定keyConvertor，当前只有一个已经实现的keyConvertor：fastjson |
+| jetcache.[local\|remote].${area}.valueEncoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
+| jetcache.[local\|remote].${area}.valueDecoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
+| jetcache.[local\|remote].${area}.limit | 100 | 仅local类型的缓存需要指定，限定每个缓存实例的最大元素。注意是每个缓存实例的限制，而不是全部，比如这里指定100，然后用@CreateCache创建了两个缓存实例（并且注解上没有设置localLimit属性），那么每个缓存实例的限制都是100 |
+| jetcache.[local\|remote].${area}.defaultExpireInMillis | 无穷大 | 以毫秒为单位指定超时时间，在2.2版本以后，更名为expireAfterWriteInMillis，原先的defaultExpireInMillis仍然可以使用 |
+| jetcache.local.${area}.expireAfterAccessInMillis | 0 | 需要jetcache2.2以上，以毫秒为单位，指定多长时间没有访问，就让缓存失效，当前只有本地缓存支持 |
 
 上表中${area}对应@Cached和@CreateCache的area属性，如果注解上没有指定area，默认值是default。
 
