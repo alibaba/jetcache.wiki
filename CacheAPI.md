@@ -12,7 +12,7 @@ V get(K key)
 void put(K key, V value);
 boolean putIfAbsent(K key, V value); //多级缓存MultiLevelCache不支持此方法
 boolean remove(K key);
-<T> T unwrap(Class<T> clazz);
+<T> T unwrap(Class<T> clazz);//2.2版本前，多级缓存MultiLevelCache不支持此方法
 Map<K,V> getAll(Set<? extends K> keys);
 void putAll(Map<? extends K,? extends V> map);
 void removeAll(Set<? extends K> keys);
