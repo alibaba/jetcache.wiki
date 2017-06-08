@@ -9,13 +9,13 @@ JetCache2.0的核心是com.alicp.jetcache.Cache接口，它提供了部分类似
 以下是Cache接口中和JSR107的javax.cache.Cache接口一致的方法，除了不会抛出异常，这些方法的签名和行为和JSR107都是一样的。
 ```java
 V get(K key)
-void put(K key, V value)
-boolean putIfAbsent(K key, V value) //多级缓存MultiLevelCache不支持此方法
-boolean remove(K key)
-<T> T unwrap(Class<T> clazz) //多级缓存MultiLevelCache不支持此方法
-Map<K,V> getAll(Set<? extends K> keys)
-void putAll(Map<? extends K,? extends V> map)
-void removeAll(Set<? extends K> keys)
+void put(K key, V value);
+boolean putIfAbsent(K key, V value); //多级缓存MultiLevelCache不支持此方法
+boolean remove(K key);
+<T> T unwrap(Class<T> clazz);
+Map<K,V> getAll(Set<? extends K> keys);
+void putAll(Map<? extends K,? extends V> map);
+void removeAll(Set<? extends K> keys);
 ```
 
 # JetCache特有API
