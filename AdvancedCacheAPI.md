@@ -63,6 +63,6 @@ public void init(){
     RefreshPolicy policy = RefreshPolicy.newPolicy(1, TimeUnit.MINUTES)
                           .stopRefreshAfterLastAccess(30, TimeUnit.MINUTES);
     userCache.config().setLoader(this::loadOrderSumFromDatabase);
-    userCache.config().setRefreshPolicy();
+    userCache.config().setRefreshPolicy(policy);
 }
 ```
