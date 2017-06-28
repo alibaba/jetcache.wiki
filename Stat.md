@@ -51,3 +51,22 @@ JetCache按statIntervalMinutes指定的周期，定期调用statCallback返回�
 return new StatInfoLogger(false);
 ```
 StatInfoLogger的构造参数设置为true会有更详细的统计信息，包括put等操作的统计。StatInfoLogger输出的是给人读的信息，你也可以自定义logger将日志输出成特定格式，然后通过日志系统统一收集和统计。
+
+如果想要让jetcache的日志输出到独立的文件中，在使用logback的情况下可以这样配置：
+```xml
+<appender name="JETCACHE_LOGFILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>jetcache.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        <fileNamePattern>jetcache.log.%d{yyyy-MM-dd}</fileNamePattern>
+        <maxHistory>30</maxHistory>
+    </rollingPolicy>
+
+    <encoder>
+        <pattern>%-4relative [%thread] %-5level %logger{35} - %msg%n</pattern>
+    </encoder>
+</appender>
+
+<logger name="com.alicp.jetcache" level="INFO" additivity="false">
+    <appender-ref ref="JETCACHE_LOGFILE" />
+</logger>
+```
