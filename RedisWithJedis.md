@@ -22,7 +22,8 @@ jetcache:
 如果需要直接操作JedisPool，可以通过以下方式获取
 ```java
 @Bean(name = "defaultPool")
-@DependsOn(RedisAutoConfiguration.AUTO_INIT_BEAN_NAME)
+@DependsOn(RedisAutoConfiguration.AUTO_INIT_BEAN_NAME)//jetcache2.2
+//@DependsOn("redisAutoInit")//jetcache2.1
 public JedisPoolFactory defaultPool() {
     return new JedisPoolFactory("remote.default");
 }
@@ -109,4 +110,3 @@ java.lang.NoSuchMethodError: redis.clients.jedis.JedisPool.<init>(Lorg/apache/co
     <version>2.9.0</version>
 </dependency>
 ```
-
