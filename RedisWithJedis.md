@@ -25,13 +25,13 @@ jetcache:
 @DependsOn(RedisAutoConfiguration.AUTO_INIT_BEAN_NAME)//jetcache2.2
 //@DependsOn("redisAutoInit")//jetcache2.1
 public JedisPoolFactory defaultPool() {
-    return new JedisPoolFactory("remote.default");
+    return new JedisPoolFactory("remote.default", JedisPool.class);
 }
 ```
 然后可以直接使用
 ```java
 @Autowired
-private JedisPool defaultPool;
+private Pool<Jedis> defaultPool;
 ```
 
 # 不使用spring boot
