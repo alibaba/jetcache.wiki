@@ -18,7 +18,7 @@ JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选�
 * [通过@Cached注解实现方法缓存](Cached)
 * [配置详解](Config)
 * [高级API](AdvancedCacheAPI)
-* Redis支持
+* Redis支持(两种redis客户端二选一即可)
   * [使用jedis客户端连接redis](RedisWithJedis)
   * [使用luttece客户端连接redis](RedisWithLuttece)
 * [内存缓存LinkedHashMapCache和CaffeineCache](Embedded)
