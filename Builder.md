@@ -36,6 +36,8 @@ Cache multiLevelCache = MultiLevelCacheBuilder.createMultiLevelCacheBuilder()
 ```
 实际上，使用MultiLevelCache可以创建多级缓存，它的构造函数接收的是一个Cache数组（可变参数）。
 
+注意如果构造了MultiLevelCache，就不要直接操作底下的L1、L2...缓存了，所有的操作都应该在MultiLevelCache进行。
+
 如果是2.2之前的版本：
 ```java
 Cache memoryCache = ...
