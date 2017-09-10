@@ -26,11 +26,13 @@ Cache<Long,UserDO> userCache = LinkedHashMapCacheBuilder.createLinkedHashMapCach
                 .loader(key -> loadUserFromDatabase(key))
                 .buildCache();
 ```
-LoadingCache的get和getAll方法，在缓存未命中的情况下，会调用loader，如果loader抛出一场，get和getAll会抛出CacheInvokeException。**需要注意的是，GET、GET_ALL这类大写API只纯粹访问缓存，不会调用loader。**
+LoadingCache的get和getAll方法，在缓存未命中的情况下，会调用loader，如果loader抛出一场，get和getAll会抛出CacheInvokeException。
 
-注意，如果使用多级缓存，loader应该安装在MultiLevelCache上，不要安装在底下的缓存上。
+需要注意
+1. GET、GET_ALL这类大写API只纯粹访问缓存，不会调用loader。
+1. 如果使用多级缓存，loader应该安装在MultiLevelCache上，不要安装在底下的缓存上。
 
-非常不幸，注解的属性只能是常量，所以没有办法在CreateCache注解中指定loader，不过我们可以这样：
+注解的属性只能是常量，所以没有办法在CreateCache注解中指定loader，不过我们可以这样：
 ```java
 @CreateCache
 private Cache<Long,UserDO> userCache;
