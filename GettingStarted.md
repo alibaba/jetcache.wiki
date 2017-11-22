@@ -90,7 +90,7 @@ public class MySpringBootApp {
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-redis</artifactId>
-    <version>2.2.0</version>
+    <version>2.2.1</version>
 </dependency>
 ```
 配置了这个JetCacheConfig类以后，可以只用@CreateCache和@Cached注解。
