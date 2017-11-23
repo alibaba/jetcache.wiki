@@ -1,8 +1,10 @@
-redis有多种java版本的客户端，JetCache2.2以前使用jedis客户端访问redis。从JetCache2.2版本开始，增加了对luttece客户端的支持，jetcache的luttece支持提供了异步操作和redis集群支持。
+redis有多种java版本的客户端，JetCache2.2以前使用jedis客户端访问redis。从JetCache2.2版本开始，增加了对lettuce4客户端的支持，JetCache的lettuce支持提供了异步操作和redis集群支持。
 
-使用luttece访问redis，对应的maven artifact是jetcache-redis-luttece和jetcache-starter-redis-luttece。luttece使用Netty建立单个连接连redis，所以不需要配置连接池。
+使用lettuce访问redis，对应的maven artifact是jetcache-redis-luttece和jetcache-starter-redis-luttece。lettuce使用Netty建立单个连接连redis，所以不需要配置连接池。
 
-# spring boot环境下的luttece支持
+> 注意：JetCache2.2版本对lettuce存在错误的拼写，包名、类名、artifact都错写为"luttece"。JetCache2.3将支持lettuce5，lettuce5更换了maven坐标和包名，所以lettuce4、5的支持应该可以同时存在。jetcache-redis-luttece，jetcache-starter-redis-luttece仍然提供现有的lettuce4支持，但分别更名为jetcache-redis-lettuce4和jetcache-starter-redis-lettuce4，错写的包、类名保持不变以维持兼容性。lettuce5的支持为jetcache-redis-lettuce，jetcache-starter-redis-lettuce，将使用正确的拼写。
+
+# spring boot环境下的lettuce支持
 application.yml文件如下（这里省去了local相关的配置）：
 ```
 jetcache: 
