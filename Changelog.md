@@ -1,5 +1,8 @@
-
-
+* 2.3.0 (2017-11-24)
+    * support lettuce 5 in artifact jetcache-redis-lettuce and jetcache-starter-redis-lettuce
+    * rename old artifact jetcache-redis-luttece,jetcache-starter-redis-luttece to jetcache-redis-lettuce4,jetcache-starter-redis-lettuce4 to provide lettuce 4 support
+    * fix all misspell of "lettuce" in package name, class name and config
+    * update dependencies: spring 4.3.7 -> 4.3.12, boot 1.5.2 -> 1.5.8, fastjson 1.2.32 -> 1.2.41, mvel 2.3.1 -> 2.4.0, kryo 4.0.0 -> 4.0.1, caffeine 2.5.2 -> 2.6.0
 * 2.2.1 (2017-11-22)
     * If sub cache has a loader, MultiLevelCache will throw a CacheConfigException during construction
     * Fix problems when spring boot version <= 1.2.X
