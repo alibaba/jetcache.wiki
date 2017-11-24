@@ -1,8 +1,9 @@
-redis有多种java版本的客户端，JetCache2.2以前使用jedis客户端访问redis。从JetCache2.2版本开始，增加了对lettuce4客户端的支持，JetCache的lettuce支持提供了异步操作和redis集群支持。
+redis有多种java版本的客户端，JetCache2.2以前使用jedis客户端访问redis。从JetCache2.2版本开始，增加了对lettuce客户端的支持，JetCache的lettuce支持提供了异步操作和redis集群支持。
 
-使用lettuce访问redis，对应的maven artifact是jetcache-redis-luttece和jetcache-starter-redis-luttece。lettuce使用Netty建立单个连接连redis，所以不需要配置连接池。
+使用lettuce访问redis，对应的maven artifact是jetcache-redis-lettuce和jetcache-starter-redis-lettuce。lettuce使用Netty建立单个连接连redis，所以不需要配置连接池。
 
-> 注意：JetCache2.2版本对lettuce存在错误的拼写，包名、类名、artifact都错写为"luttece"。JetCache2.3将支持lettuce5，由于lettuce5自身更换了maven坐标和包名，所以lettuce4、5的支持应该可以同时存在。jetcache-redis-luttece，jetcache-starter-redis-luttece仍然提供现有的lettuce4支持，但分别更名为jetcache-redis-lettuce4和jetcache-starter-redis-lettuce4。lettuce5的支持为jetcache-redis-lettuce，jetcache-starter-redis-lettuce。
+> 注意：新发布的lettuce5更换了groupId和包名，2.3版本的JetCache同时支持lettuce4和5，jetcache-redis-lettuce，jetcache-starter-redis-lettuce提供lettuce5支持，jetcache-redis-lettuce4和jetcache-starter-redis-lettuce4提供lettuce4支持。
+> 注意：JetCache2.2版本中，lettuce单词存在错误的拼写，错写为“luttece”，该错误存在于包名、类名和配置中，2.3已经改正。
 
 # spring boot环境下的lettuce支持
 application.yml文件如下（这里省去了local相关的配置）：
@@ -10,7 +11,7 @@ application.yml文件如下（这里省去了local相关的配置）：
 jetcache: 
   remote:
     default:
-      type: redis.luttece
+      type: redis.lettuce
       keyConvertor: fastjson
       uri: redis://127.0.0.1:6379/
 ```
@@ -21,7 +22,7 @@ jetcache:
 jetcache: 
   remote:
     default:
-      type: redis.luttece
+      type: redis.lettuce
       keyConvertor: fastjson
       uri:
         - redis://127.0.0.1:7000
@@ -29,12 +30,12 @@ jetcache:
         - redis://127.0.0.1:7002
 ```
 
-如果需要直接使用luttece的RedisClient：
+如果需要直接使用lettuce的RedisClient：
 ```java
 @Bean(name = "defaultClient")
-@DependsOn(RedisLutteceAutoConfiguration.AUTO_INIT_BEAN_NAME)
-public LutteceFactory defaultClient() {
-    return new LutteceFactory("remote.default", RedisClient.class);
+@DependsOn(RedisLettuceAutoConfiguration.AUTO_INIT_BEAN_NAME)
+public LettuceFactory defaultClient() {
+    return new LettuceFactory("remote.default", RedisClient.class);
 }
 ```
 然后可以直接使用
@@ -70,7 +71,7 @@ public class JetCacheConfig {
         localBuilders.put(CacheConsts.DEFAULT_AREA, localBuilder);
 
         Map remoteBuilders = new HashMap();
-        RedisLutteceCacheBuilder remoteCacheBuilder = RedisLutteceCacheBuilder.createRedisLutteceCacheBuilder()
+        RedisLettuceCacheBuilder remoteCacheBuilder = RedisLettuceCacheBuilder.createRedisLettuceCacheBuilder()
                 .keyConvertor(FastjsonKeyConvertor.INSTANCE)
                 .valueEncoder(JavaValueEncoder.INSTANCE)
                 .valueDecoder(JavaValueDecoder.INSTANCE)
@@ -93,7 +94,7 @@ public class JetCacheConfig {
 ```java
 RedisClient client = RedisClient.create("redis://127.0.0.1");
 
-Cache<Long,OrderDO> orderCache = RedisLutteceCacheBuilder.createRedisLutteceCacheBuilder()
+Cache<Long,OrderDO> orderCache = RedisLettuceCacheBuilder.createRedisLettuceCacheBuilder()
                 .keyConvertor(FastjsonKeyConvertor.INSTANCE)
                 .valueEncoder(JavaValueEncoder.INSTANCE)
                 .valueDecoder(JavaValueDecoder.INSTANCE)
