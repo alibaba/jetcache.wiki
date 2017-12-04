@@ -1,3 +1,7 @@
+* 2.3.1 (2017-12-04)
+    * set class scope ConfigTree to public
+* 2.2.2 (2017-12-04)
+    * set class scope ConfigTree to public
 * 2.3.0 (2017-11-24)
     * support lettuce 5 in artifact jetcache-redis-lettuce and jetcache-starter-redis-lettuce
     * rename old artifact jetcache-redis-luttece,jetcache-starter-redis-luttece to jetcache-redis-lettuce4,jetcache-starter-redis-lettuce4 to provide lettuce 4 support
