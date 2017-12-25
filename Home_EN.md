@@ -1,6 +1,6 @@
 ## Introduce
 Features of JetCache:
-1. Operate cache through unique Cache API. There are four implements: Redis, Tair(not open source on github), CaffeineCache (in memory), a simple LinkedHashMapCache (in memory).
+1. Operate cache through unique Cache API. There are four implements: ```RedisCache```, ```TairCache```(not open source on github), ```CaffeineCache``` (in memory), a simple ```LinkedHashMapCache``` (in memory).
 1. Create ```Cache``` instance using annotation
 1. Cache method result using annotation
 1. Support two level or multi level cache
