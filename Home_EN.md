@@ -15,7 +15,7 @@ Features of JetCache:
 
 
 ## Documents
-* [Getting Started](GettingStarted_EN)
+* [Getting Started](GettingStarted)
 * [Basic Cache API](CacheAPI)
 * [Initiate ```Cache``` instance using @CreateCache annotation](CreateCache)
 * [Create method cache using @Cached annotation](Cached)
