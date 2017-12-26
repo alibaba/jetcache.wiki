@@ -1,9 +1,8 @@
 # 简介
-JetCache2.0的核心是```com.alicp.jetcache.Cache```接口，它提供了部分类似于```javax.cache.Cache```（JSR107）的API操作。没有完整实现JSR107的原因包括：
+JetCache2.0的核心是```com.alicp.jetcache.Cache```接口（以下简写为```Cache```），它提供了部分类似于```javax.cache.Cache```（JSR107）的API操作。没有完整实现JSR107的原因包括：
+1. 希望维持API的简单易用。
+1. 对于特定的远程缓存系统来说，```javax.cache.Cache```中定义的有些操作无法高效率的实现，比如一些原子操作方法和类似```removeAll()```这样的方法。
 1. JSR107比较复杂，完整实现要做的工作很多。
-1. 确实没法完整实现，比如有些操作JSR107要求是个原子操作，对于特定的远程缓存实现来说，可能没有对应的功能。
-1. 希望比JSR107更加易用。
-
 
 # JSR107 style API
 以下是Cache接口中和JSR107的javax.cache.Cache接口一致的方法，除了不会抛出异常，这些方法的签名和行为和JSR107都是一样的。
