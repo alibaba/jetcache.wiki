@@ -61,7 +61,7 @@ Here is a simpler way that you never forget ```if(lock != null)```:
     // do something
   };
 ```
-When the cache system is distributed, the tryLock can auto retry, and it never release a lock that the current machine doesn't hold.  
+When the cache system is distributed, the tryLock will carefully auto retry when network fails, and it never release a lock that the current machine doesn't hold.  
 Be keep in mind that the distributed lock based on a cache system is non-strict, 
 if you need strict distributed lock you should consider other framework like Zoo Keeper.
 
