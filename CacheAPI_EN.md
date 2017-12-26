@@ -1,7 +1,7 @@
 # Introduce
 The core concept of JetCache is the ```com.alicp.jetcache.Cache```(hereinafter called  ```Cache```) interface, it provides some API similar like ```javax.cache.Cache``` in JSR107. 
 The reason that JetCache does not implements JSR107 includes:
-1. We want that the API of JetCache are more simple and easy to use than JSR107.
+1. We want that the API of JetCache are more simpler and easy to use than JSR107.
 1. Some operation defined in ```javax.cache.Cache``` are difficult to implement efficiently in some specific distributed cache system (eg. some atomic operation and ```removeAll()```). 
 1. Implements whole JSR107 needs a lots of work.
 
@@ -61,7 +61,7 @@ Here is a simpler way that you never forget ```if(lock != null)```:
     // do something
   };
 ```
-When the cache system is distributed, the tryLock will carefully auto retry when network fails, and it never release a lock that the current machine doesn't hold.  
+When the cache system is distributed, the ```tryLock``` will carefully auto retry when network fails, and it never release a lock that the current machine doesn't hold. Using ```tryLock``` or ```tryLockAndRun``` are much easier than make your own lock based on a cache system.
 Be keep in mind that the distributed lock based on a cache system is non-strict, 
 if you need strict distributed lock you should consider other framework like Zoo Keeper.
 
