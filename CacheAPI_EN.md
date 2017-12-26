@@ -29,7 +29,7 @@ If there is a value associated with the key, return the value,
 otherwise use the loader load the value and update the cache, then return the value.
 The ```cacheNullWhenLoaderReturnNull``` parameter indicate whether null value returned by loader should put into cache.
 The ```expire``` and ```timeUnit``` specifies the TTL (will overrides defaults) of the KV pair when update the cache.
-Load time are recorded with this operation. 
+Load time are recorded with these methods. 
 
 ```java
 void put(K key, V value, long expire, TimeUnit timeUnit)
