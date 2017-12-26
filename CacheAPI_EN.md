@@ -1,5 +1,5 @@
 # Introduce
-The core concept of JetCache is ```com.alicp.jetcache.Cache```(hereinafter called  ```Cache```) interface, it provides some API similar like ```javax.cache.Cache``` in JSR107. 
+The core concept of JetCache is the ```com.alicp.jetcache.Cache```(hereinafter called  ```Cache```) interface, it provides some API similar like ```javax.cache.Cache``` in JSR107. 
 The reason that JetCache does not implements JSR107 includes:
 1. We want that the API of JetCache are more simple and easy to use than JSR107.
 1. Some operation defined in ```javax.cache.Cache``` are difficult to implement efficiently in some specific distributed cache system (eg. some atomic operation and ```removeAll()```). 
@@ -27,7 +27,6 @@ V computeIfAbsent(K key, Function<K, V> loader, boolean cacheNullWhenLoaderRetur
 ```
 If there is a value associated with the key, return the value, 
 otherwise use the loader load the value and update the cache, then return the value.
-Load time are recorded with this operation. 
 The ```cacheNullWhenLoaderReturnNull``` parameter indicate whether null value returned by loader should put into cache.
 The ```expire``` and ```timeUnit``` specifies the TTL (will overrides defaults) of the KV pair when update the cache.
 Load time are recorded with this operation. 
