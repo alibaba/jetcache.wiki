@@ -22,4 +22,4 @@ private Cache<Long, UserDO> userCache;
 
 # Default values
 There are some attributes in the above table has no default value. JetCache will use global default value when you not specify the value in annotation.
-see [Configuration details](Config)。
+see [Configuration details](Config).
