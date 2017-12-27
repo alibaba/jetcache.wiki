@@ -2,20 +2,19 @@
 JetCache is a Java cache abstraction which provides consistent use for various caching solutions. 
 Presently There are four implements: ```RedisCache```, ```TairCache```(not open source on github), ```CaffeineCache``` (in memory), a simple ```LinkedHashMapCache``` (in memory).
 Features of JetCache:
-1. Operate cache through consistent Cache API. 
-1. declarative caching using annotation with TTL(Time To Live) and two level caching support
-1. Create & configure ```Cache``` instance using annotation
-1. Auto collect access statistics for Cache instance and method cache
-1. policy of key generation and value serialization can be customized
-1. Auto Refresh (2.2+)
-1. Asynchronous access using Cache API (2.2+, with redis lettuce client)
-1. Spring Boot support
+* Operate cache through consistent Cache API. 
+* declarative caching using annotation with TTL(Time To Live) and two level caching support
+* Create & configure ```Cache``` instance using annotation
+* Auto collect access statistics for Cache instance and method cache
+* policy of key generation and value serialization can be customized
+* Auto Refresh (2.2+)
+* Asynchronous access using Cache API (2.2+, with redis lettuce client)
+* Spring Boot support
 
 ## Requirements
-1. JDK1.8
-1. Spring Framework4.0.8+ (optional, with annotation support)
-1. Spring Boot1.1.9+ (optional)
-
+* JDK1.8
+* Spring Framework4.0.8+ (optional, with annotation support)
+* Spring Boot1.1.9+ (optional)
 
 ## Documents
 * [Getting Started](GettingStarted)
