@@ -1,3 +1,5 @@
+[English](GettingStarted_EN)
+
 # 创建缓存实例
 通过@CreateCache注解创建一个缓存实例，默认超时时间是100秒
 ```java
