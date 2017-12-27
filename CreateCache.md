@@ -1,3 +1,5 @@
+[English](CreateCache_EN)
+
 # 简介
 
 在Spring bean中使用@CreateCache注解创建一个Cache实例。例如
@@ -15,9 +17,9 @@ private Cache<Long, UserDO> userCache;
 |expire|未定义|该Cache实例的默认超时时间定义，没有定义的时候会使用全局默认值，如果全局默认值没有定义，则默认为无穷大|
 |timeUnit|TimeUnit.SECONDS|指定expire的单位|
 |cacheType|CacheType.REMOTE|缓存的类型，包括CacheType.REMOTE、CacheType.LOCAL、CacheType.BOTH。如果定义为BOTH，会使用LOCAL和REMOTE组合成两级缓存|
-|localLimit|未定义|如果cacheType为LOCAL或BOTH，这个参数指定本地缓存的最大元素数量，以控制内存占用。|
-|serialPolicy|未定义|如果cacheType为REMOTE或BOTH，指定远程缓存的序列化方式。可选值为SerialPolicy.JAVA和SerialPolicy.KRYO。|
-|keyConvertor|未定义|指定KEY的转换方式，用于将复杂的KEY类型转换为缓存实现可以接受的类型，当前支持KeyConvertor.FASTJSON和KeyConvertor.NONE。NONE表示不转换，FASTJSON可以将复杂对象KEY转换成String|
+|localLimit|未定义|如果cacheType为CacheType.LOCAL或CacheType.BOTH，这个参数指定本地缓存的最大元素数量，以控制内存占用。|
+|serialPolicy|未定义|如果cacheType为CacheType.REMOTE或CacheType.BOTH，指定远程缓存的序列化方式。JetCache内置的可选值为SerialPolicy.JAVA和SerialPolicy.KRYO。|
+|keyConvertor|未定义|指定KEY的转换方式，用于将复杂的KEY类型转换为缓存实现可以接受的类型，JetCache内置的可选值为KeyConvertor.FASTJSON和KeyConvertor.NONE。NONE表示不转换，FASTJSON通过fastjson将复杂对象KEY转换成String|
 
 # 默认值
 
