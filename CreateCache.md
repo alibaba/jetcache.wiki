@@ -10,8 +10,8 @@ private Cache<Long, UserDO> userCache;
 
 |属性|默认值|说明|
 | --- | --- | --- |
-|area|“default”|如果需要连接多个缓存系统，可配置多个cache area，这个属性指定要使用的那个area的name|
-|name|未定义|指定缓存的名称，不是必须的，如果没有指定，会使用类名+方法名。name会被用于远程缓存的key前缀。另外在统计中，一个简短有意义的名字会提高可读性|
+|area|“default”|如果需要连接多个缓存系统，可在配置多个cache area，这个属性指定要使用的那个area的name|
+|name|未定义|指定缓存的名称，不是必须的，如果没有指定，会使用类名+方法名。name会被用于远程缓存的key前缀。另外在统计中，一个简短有意义的名字会提高可读性。如果两个```@CreateCache```的```name```和```area```相同，它们会指向同一个```Cache```实例|
 |expire|未定义|该Cache实例的默认超时时间定义，没有定义的时候会使用全局默认值，如果全局默认值没有定义，则默认为无穷大|
 |timeUnit|TimeUnit.SECONDS|指定expire的单位|
 |cacheType|CacheType.REMOTE|缓存的类型，包括CacheType.REMOTE、CacheType.LOCAL、CacheType.BOTH。如果定义为BOTH，会使用LOCAL和REMOTE组合成两级缓存|
