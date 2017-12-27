@@ -1,3 +1,5 @@
+[English](Home_EN)
+
 ## 简介
 JetCache可以
 1. 通过更简单易用的统一API对缓存进行操作，屏蔽缓存实现的底层差异。当前有四个实现，```RedisCache```、```TairCache```（此部分未在github开源）、```CaffeineCache```(in memory)和一个简易的```LinkedHashMapCache```(in memory)。
