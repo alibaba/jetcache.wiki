@@ -1,14 +1,16 @@
 [English](Home_EN)
 
 ## 简介
-JetCache可以
-1. 通过更简单易用的统一API对缓存进行操作，屏蔽缓存实现的底层差异。当前有四个实现，```RedisCache```、```TairCache```（此部分未在github开源）、```CaffeineCache```(in memory)和一个简易的```LinkedHashMapCache```(in memory)。
-1. 通过注解方式创建并配置```Cache```实例
-1. 通过注解方式为方法添加缓存，即缓存方法的结果
-1. 支持两级甚至多级缓存
-1. 自动对各个```Cache```实例和方法缓存的访问数据进行统计
-1. 自动刷新（2.2）
-1. 异步接口（2.2，使用redis的lettuce客户端）
+JetCache是一个基于Java的缓存系统封装，提供统一的API和注解来简化缓存的使用。当前有四个实现，```RedisCache```、```TairCache```（此部分未在github开源）、```CaffeineCache```(in memory)和一个简易的```LinkedHashMapCache```(in memory)。
+主要特性:
+* 通过统一的API访问Cache系统
+* 通过注解实现声明式的方法缓存，支持TTL和两级缓存
+* 通过注解创建并配置```Cache```实例
+* 针对所有```Cache```实例和方法缓存的自动统计
+* Key的生成策略和Value的序列化策略是可以配置的
+* 自动刷新 (2.2+)
+* 异步Cache API (2.2+，使用Redis的lettuce客户端时)
+* Spring Boot支持
 
 ## 要求
 JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选，需要1.1.9以上版本。如果不使用注解（仅使用jetcache-core），Spring Framework也是可选的，此时使用方式与Guava/Caffeine cache类似。
