@@ -52,7 +52,7 @@ The description of configuration listed in the below table:
 | jetcache.[local\|remote].${area}.valueDecoder | java | Global config of value decoder, only remote cache need it. Two build-in valueEncoder are ```java``` and ```kryo``` |
 | jetcache.[local\|remote].${area}.limit | 100 | Global config of max elements in local memory for *each* ```Cache``` instance. Only local cache need it. |
 | jetcache.[local\|remote].${area}.expireAfterWriteInMillis | infinity | Global config of write expire time, in millis. |
-| jetcache.local.${area}.expireAfterAccessInMillis | 0 | Global config of read expire time, in millis. Need jetcache2.2+, only local cache support this feature. |
+| jetcache.local.${area}.expireAfterAccessInMillis | 0 | Global config of read expire time, in millis. Need jetcache2.2+, only local cache support this feature. 0 indicates disabled read expire feature. |
 
 the ${area} of above table is the ```area``` attribute of ```@Cached``` and ```@CreateCache```. Note that the default value of ```area``` attribute of the two annotation is ```"default"```.
 
