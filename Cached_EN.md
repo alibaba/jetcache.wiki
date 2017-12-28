@@ -30,5 +30,5 @@ The attributes of ```@Cached``` are similar with ```@CreateCache``` except ```@C
 |enabled|true|Specify whether the method caching is enabled. If set to false, you can enable it in thread context using ```CacheContext.enableCache(Supplier<T> callback)```|
 |cacheNullValue|false|Specify whether a null value should be cached.|
 
-There are some attributes in the above table has no default value. JetCache will use global default value when you not specify the value in annotation.
-see [Configuration details](Config).
+There are some attributes in the above table has no default value. JetCache will use global config when you not specify the value in annotation.
+See [Configuration details](Config) for more information about global config.
