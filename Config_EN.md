@@ -50,7 +50,7 @@ The description of configuration listed in the below table:
 | jetcache.[local\|remote].${area}.keyConvertor | undefined | Global config of key convertor. The only build-in key convertor is ```fastjson```. You can use ```none``` only in the case of ```@CreateCache(cacheType=CacheType.LOCAL)```, in this situation ```equals``` is used to distinguish key. Method caching must specify a keyConvertor|
 | jetcache.[local\|remote].${area}.valueEncoder | java | Global config of value encoder, only remote cache need it. Two build-in valueEncoder are ```java``` and ```kryo``` |
 | jetcache.[local\|remote].${area}.valueDecoder | java | Global config of value decoder, only remote cache need it. Two build-in valueEncoder are ```java``` and ```kryo``` |
-| jetcache.[local\|remote].${area}.limit | 100 | Global config of max elements in local memory for *each* ```Cache``` instance. |
+| jetcache.[local\|remote].${area}.limit | 100 | Global config of max elements in local memory for *each* ```Cache``` instance. Only local cache need it. |
 | jetcache.[local\|remote].${area}.expireAfterWriteInMillis | infinity | Global config of write expire time, in millis. |
 | jetcache.local.${area}.expireAfterAccessInMillis | 0 | Global config of read expire time, in millis. Need jetcache2.2+, only local cache support this feature. |
 
