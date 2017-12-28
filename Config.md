@@ -1,5 +1,5 @@
 # 配置说明
-yml配置文件案例（如果没使用springboot，直接配置GlobalCacheConfig，效果是一样的，参考快速入门教程）：
+yml配置文件案例（如果没使用springboot，直接配置GlobalCacheConfig是类似的，参考快速入门教程）：
 ```
 jetcache:
   statIntervalMinutes: 15
