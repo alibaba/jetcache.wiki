@@ -54,9 +54,9 @@ The description of configuration listed in the below table:
 | jetcache.[local\|remote].${area}.expireAfterWriteInMillis | infinity | Global config of write expire time, in millis. |
 | jetcache.local.${area}.expireAfterAccessInMillis | 0 | Global config of read expire time, in millis. Need jetcache2.2+, only local cache support this feature. 0 indicates disabled read expire feature. |
 
-the ${area} of above table is the ```area``` attribute of ```@Cached``` and ```@CreateCache```. Note that the default value of ```area``` attribute of the two annotation is ```"default"```.
+The ${area} of the above table is the ```area``` attribute of ```@Cached``` and ```@CreateCache```. Note that the default value of ```area``` attribute of the two annotation is ```"default"```.
 
 There are multi place which the write expire time can be set:
-1. if a method like ```put``` in ```Cache``` interface set expire, then use it.
+1. if a method like ```put``` in ```Cache``` interface sets expire, then use it.
 1. if not set in method like ```put```, use default expire of the ```Cache``` instance
 1. the default expire of the ```Cache``` instance can be set in attribute on ```@CreateCache``` or ```@Cached```, if not, JetCache use global config ```defaultExpireInMillis``` defined in yml(for instance ```@Cached(cacheType=local)``` use ```jetcache.local.default.expireAfterWriteInMillis```), if there not defined yet then use infinity.
