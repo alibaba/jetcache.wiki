@@ -21,7 +21,7 @@ Features of JetCache:
 * [Basic Cache API](CacheAPI_EN)
 * [Initiate ```Cache``` instance using @CreateCache annotation](CreateCache_EN)
 * [Enable method caching using @Cached annotation](Cached_EN)
-* [Configuration details (translating)](Config)
+* [Configuration details](Config_EN)
 * [Advanced Cache API (translating)](AdvancedCacheAPI)
 * Redis support (using either of bellows)
   * [Using jedis client (translating)](RedisWithJedis)
