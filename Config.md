@@ -48,7 +48,7 @@ jetcache:
 | jetcache.statIntervalMinutes | 0 | 统计间隔，0表示不统计 |
 | jetcache.hiddenPackages | 无 | @Cached和@CreateCache自动生成name的时候，为了不让name太长，hiddenPackages指定的包名前缀被截掉 |
 | jetcache.[local\|remote].${area}.type | 无 | 缓存类型。tair、redis为当前支持的远程缓存；linkedhashmap、caffeine为当前支持的本地缓存类型 |
-| jetcache.[local\|remote].${area}.keyConvertor | 无 | key转换器，使用方法缓存必须指定keyConvertor，当前只有一个已经实现的keyConvertor：fastjson |
+| jetcache.[local\|remote].${area}.keyConvertor | 无 | key转换器，当前只有一个已经实现的keyConvertor：```fastjson```。仅当使用@CreateCache且缓存类型为LOCAL时可以指定为```none```，此时通过equals方法来识别key。方法缓存必须指定keyConvertor|
 | jetcache.[local\|remote].${area}.valueEncoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
 | jetcache.[local\|remote].${area}.valueDecoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
 | jetcache.[local\|remote].${area}.limit | 100 | 仅local类型的缓存需要指定，限定每个缓存实例的最大元素。注意是每个缓存实例的限制，而不是全部，比如这里指定100，然后用@CreateCache创建了两个缓存实例（并且注解上没有设置localLimit属性），那么每个缓存实例的限制都是100 |
