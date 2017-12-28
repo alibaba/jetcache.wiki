@@ -17,18 +17,18 @@ Features of JetCache:
 * Spring Boot1.1.9+ (optional)
 
 ## Documents
-* [Getting Started](GettingStarted)
-* [Basic Cache API](CacheAPI)
-* [Initiate ```Cache``` instance using @CreateCache annotation](CreateCache)
-* [Create method cache using @Cached annotation](Cached)
-* [Configuration details](Config)
-* [Advanced Cache API](AdvancedCacheAPI)
+* [Getting Started](GettingStarted_EN)
+* [Basic Cache API](CacheAPI_EN)
+* [Initiate ```Cache``` instance using @CreateCache annotation](CreateCache_EN)
+* [Enable method caching using @Cached annotation](Cached_EN)
+* [Configuration details (translating)](Config)
+* [Advanced Cache API (translating)](AdvancedCacheAPI)
 * Redis support (using either of bellows)
-  * [Using jedis client](RedisWithJedis)
-  * [Using lettuce client](RedisWithLettuce)
-* [In-memory ```Cache``` implements: LinkedHashMapCache and CaffeineCache](Embedded)
-* [Statistics](Stat)
-* [Builder API](Builder): If you do not use Spring Framework or want to construct ```Cache``` instance by hand coding
+  * [Using jedis client (translating)](RedisWithJedis)
+  * [Using lettuce client (translating)](RedisWithLettuce)
+* [In-memory ```Cache``` implements: LinkedHashMapCache and CaffeineCache (translating)](Embedded)
+* [Statistics (translating)](Stat)
+* [Builder API (translating)](Builder): If you do not use Spring Framework or want to construct ```Cache``` instance by hand coding
 
 ## which artifact should I use?
 * jetcache-anno-api: define annotation and constants, no transitive dependencies. If you want to add JetCache annotation to your API artifact without introduce a lot of dependencies, you use jetcache-anno-api. 
