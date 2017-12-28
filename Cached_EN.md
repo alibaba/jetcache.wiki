@@ -11,7 +11,7 @@ public interface UserService {
 }
 ```
 
-JetCache use ```keyConvertor``` to  convert the parameters (the number of parameters can be 0~n) to an binary string. Presently the only one build-in keyConvertor is ```KeyConvertor.FASTJSON```, which require all parameters must be a simple type(eg. int, java.lang.String, java.lang.Number, java.util.Date ) or a javabean has getter methods. 
+JetCache use ```keyConvertor``` to  convert the parameters (the number of parameters can be 0~n) to an binary string. Presently the only build-in keyConvertor is ```KeyConvertor.FASTJSON```, which require all parameters be a simple type(eg. int, java.lang.String, java.lang.Number, java.util.Date ) or a javabean has getter methods. 
 
 Note: Do not cache a method with a parameter which is a timestamp or a javabean contains a timestamp. The timestamp changes in every invoke, so the hit rate of cache access will be 0. 
 
