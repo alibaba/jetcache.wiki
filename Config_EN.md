@@ -59,4 +59,4 @@ The ${area} of the above table is the ```area``` attribute of ```@Cached``` and 
 There are multi place which the write expire time can be set:
 1. if a method like ```put``` in ```Cache``` interface sets expire, then use it.
 1. if not set in method like ```put```, use default expire of the ```Cache``` instance
-1. the default expire of the ```Cache``` instance can be set in attribute on ```@CreateCache``` or ```@Cached```, if not, JetCache use global config ```defaultExpireInMillis``` defined in yml(for instance ```@Cached(cacheType=local)``` use ```jetcache.local.default.expireAfterWriteInMillis```), if there not defined yet then use infinity.
+1. the default expire of the ```Cache``` instance can be set in attribute on ```@CreateCache``` or ```@Cached```, if not, JetCache use global config ```defaultExpireInMillis``` defined in yml(for instance ```@Cached(cacheType=local)``` use ```jetcache.local.default.expireAfterWriteInMillis```), if there is not defined yet then use infinity.
