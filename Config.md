@@ -9,12 +9,12 @@ jetcache:
       type: caffeine
       limit: 100
       keyConvertor: fastjson
-      defaultExpireInMillis: 100000
+      expireAfterWriteInMillis: 100000
     otherArea:
       type: linkedhashmap
       limit: 100
       keyConvertor: none
-      defaultExpireInMillis: 100000
+      expireAfterWriteInMillis: 100000
   remote:
     default:
       type: redis
@@ -52,7 +52,7 @@ jetcache:
 | jetcache.[local\|remote].${area}.valueEncoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
 | jetcache.[local\|remote].${area}.valueDecoder | java | 仅remote类型的缓存需要指定，可选java和kryo |
 | jetcache.[local\|remote].${area}.limit | 100 | 仅local类型的缓存需要指定，限定每个缓存实例的最大元素。注意是每个缓存实例的限制，而不是全部，比如这里指定100，然后用@CreateCache创建了两个缓存实例（并且注解上没有设置localLimit属性），那么每个缓存实例的限制都是100 |
-| jetcache.[local\|remote].${area}.defaultExpireInMillis | 无穷大 | 以毫秒为单位指定超时时间，在2.2版本以后，更名为expireAfterWriteInMillis，原先的defaultExpireInMillis仍然可以使用 |
+| jetcache.[local\|remote].${area}.expireAfterWriteInMillis | 无穷大 | 以毫秒为单位指定超时时间(以前为defaultExpireInMillis) |
 | jetcache.local.${area}.expireAfterAccessInMillis | 0 | 需要jetcache2.2以上，以毫秒为单位，指定多长时间没有访问，就让缓存失效，当前只有本地缓存支持 |
 
 上表中${area}对应@Cached和@CreateCache的area属性，如果注解上没有指定area，默认值是default。
