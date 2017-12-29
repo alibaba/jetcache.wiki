@@ -63,7 +63,7 @@ public void init(){
 # Auto refreshment
 The ```RefreshCache``` provide auto refreshment capability (since 2.2). 
 It is based on decorator pattern and implements ```Cache``` interface.
-The ```buildCache``` of ```CacheBuilder``` will return a ```RefreshCache``` wrapper when ```loader``` and ```refreshPolicy``` are both be set.
+The ```buildCache``` method of ```CacheBuilder``` will return a ```RefreshCache``` wrapper when ```loader``` and ```refreshPolicy``` are both be set.
 
 CacheBuilder usage: 
 ```java
