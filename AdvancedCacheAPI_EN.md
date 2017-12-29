@@ -25,10 +25,10 @@ future.thenRun(r -> {
 });
 ```
 The above code will execute callback in the thread which execute the asynchronous operation. 
-```CompletionStage``` is new feature in Java 8, read related documents if you are not familiar with it.
+```CompletionStage``` is a new feature in Java 8, read related documents if you are not familiar with it.
 Note do not call any block method in the callback, since the callback is probably run in event-loop thread.
 
-Some lowercase API can get the advantage of asynchronous capability since they have no return value (in a asynchronous enabled backend such as lettuce).
+Some lowercase API can also get the advantage of asynchronous capability since they have no return value (in a asynchronous enabled backend such as lettuce).
 For instance ```put``` and ```remove``` will return immediately, but ```get``` will not because ```get``` method need return a value.
 
 # Auto load（read through）
