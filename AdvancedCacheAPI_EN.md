@@ -1,6 +1,6 @@
 # CacheBuilder
 The ```CacheBuilder``` provide a way to construct ```Cache``` instance use your own code, See [Here](Builder).
-If you work without Spring, you can  use ```CacheBuilder```, otherwise you may not use it directly.
+```CacheBuilder``` are useful if you work without Spring, otherwise you may not use it directly.
 
 # asynchronous API
 All ```CacheResult``` returned by uppercase method support asynchronous access since JetCache 2.2.
