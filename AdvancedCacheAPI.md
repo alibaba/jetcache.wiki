@@ -1,3 +1,5 @@
+[English](AdvancedCacheAPI_EN)
+
 # CacheBuilder
 CacheBuilder提供使用代码直接构造Cache实例的方式，使用说明看[这里](Builder)。如果没有使用Spring，可以使用CacheBuilder，否则没有必要直接使用CacheBuilder。
 # 异步API
