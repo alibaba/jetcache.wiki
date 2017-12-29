@@ -3,7 +3,7 @@ The ```CacheBuilder``` provide a way to construct ```Cache``` instance use your 
 ```CacheBuilder``` are useful if you work without Spring, otherwise you may not use it directly.
 
 # asynchronous API
-All ```CacheResult``` returned by uppercase method support asynchronous access since JetCache 2.2.
+All ```CacheResult``` returned by uppercase method support asynchronous access (since 2.2).
 Presently asynchronous result only provide in redis-lettuce implementation.
 Other implementations such as Tair, Jedis will block during uppercase method call.
 But all the api are same.
@@ -32,7 +32,7 @@ Some lowercase API can get the advantage of asynchronous capability since they h
 For instance ```put``` and ```remove``` will return immediately, but ```get``` will not because ```get``` method need return a value.
 
 # Auto load（read through）
-```LoadingCache``` provide auto load capability since 2.2. It is based on decorator pattern and implements ```Cache``` interface.
+```LoadingCache``` provide auto load capability (since 2.2). It is based on decorator pattern and implements ```Cache``` interface.
 If a ```CacheBuilder``` has a loader, then its ```buildCache``` method will return a ```LoadingCache``` wrapper.
 For example :
 ```java
@@ -61,7 +61,7 @@ public void init(){
 ```@CreateCache``` always return a ```LoadingCache``` wrapper, so we can set a loader in the init method and take effect immediately.
 
 # Auto refreshment
-The ```RefreshCache``` provide auto refreshment capability since 2.2. 
+The ```RefreshCache``` provide auto refreshment capability (since 2.2). 
 It is based on decorator pattern and implements ```Cache``` interface.
 The ```buildCache``` of ```CacheBuilder``` will return a ```RefreshCache``` wrapper when ```loader``` and ```refreshPolicy``` are both be set.
 
