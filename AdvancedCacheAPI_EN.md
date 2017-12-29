@@ -78,9 +78,9 @@ Cache<String, Long> orderSumCache = LinkedHashMapCacheBuilder
 The above code specify that every key-value pair should refresh every 1 minute since first access.
 The refreshment of one key-value pair stops if this key does not be access in 30 minutes.
 If the backend cache system is a remote cache (or ```MultiLevelCache``` with a remote cache as last layer), 
-the refreshment is global exclusive, so it avoid two or more servers refresh same key concurrently (implements using ```tryLock``` in ````Cache```).
+the refreshment is global exclusive, so it avoid two or more servers refresh same key concurrently (implements using ```tryLock``` in ```Cache```).
 
-Similar with ```LoadingCache```, we init refresh policy in init method when using with ```@CreateCache```:
+Similar with ```LoadingCache```, we init refresh policy in the init method when using with ```@CreateCache```:
 ```java
 @CreateCache
 private Cache<String, Long> orderSumCache;
