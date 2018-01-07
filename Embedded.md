@@ -18,5 +18,5 @@ Cache<Long, OrderDO> cache = CaffeineCacheBuilder.createCaffeineCacheBuilder()
                 .buildCache();
 ```
 
-目前JetCache中的CaffeineCache使用了Caffeine本身的超时清除机制，因此如果需要在put类方法的时候指定超时时间，这个时间不能比构建Cache时指定的超时时间长。举例来说expireAfterWrite(200, TimeUnit.SECONDS)设置Cache的超时时间为200秒，那么调用put(key,value,300,TimeUnit.SECONDS)后，该key的生存时间还是不会超过200秒。如果使用LinkedHashMapCache则没有这个问题。
+
 
