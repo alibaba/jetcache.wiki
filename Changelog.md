@@ -1,3 +1,6 @@
+* 2.3.2 (2018-01-05)
+    * bypass local cache when refresh in a MultiLevelCache instance
+    * fix issue #25 : putIfAbsent issue in CaffeineCache and LinkedHashMapCache
 * 2.3.1 (2017-12-04)
     * set class scope ConfigTree to public
 * 2.2.2 (2017-12-04)
