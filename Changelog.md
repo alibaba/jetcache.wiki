@@ -1,3 +1,6 @@
+* 2.3.3 (2018-01-11)
+    * optimise auto refresh
+    * Simplify tryLock implementation and enhance retry mechanism, add 3 parameters to CacheConfig: tryLockUnlockCount, tryLockInquiryCount, tryLockLockCount
 * 2.3.2 (2018-01-05)
     * bypass local cache when refresh in a MultiLevelCache instance
     * fix issue #25 : putIfAbsent issue in CaffeineCache and LinkedHashMapCache
