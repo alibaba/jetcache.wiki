@@ -1,7 +1,6 @@
-The method caching in JetCache is similar like Spring Cache. You add ```@Cached``` to a method to enable method result caching. 
+The method caching in JetCache is similar like Spring Cache. You add ```@Cached``` to a method to enable method result caching.
 
-There is no annotation which can evict an item from the cache system. We think use a method annotation to evict cache item is not a good idea. The reason is that the result of a query method is a view of the backend database and you can hardly maintain the consistency use an evict annotation. Instead JetCache provide build-in TTL to support implementing eventual consistency. If you need complex control please use [@CreateCache](CreateCache).
-
+JetCache provide naitve TTL support and two level cache support. Since 2.4 ```@CacheUpdate``` and ```@CacheInvalidate``` are introduced for removing and updating method cache.
 
 Add ```@Cached``` on a method of a Spring bean to enable method caching. You can even add the annotation on the interface that the bean implements.
 ```java
