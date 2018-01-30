@@ -170,5 +170,5 @@ public class JetCacheConfig {
 # 进一步阅读
 * CreateCache的详细使用说明可以看[这里](CreateCache)
 * 使用@CacheCache创建的Cache接口实例，它的API使用可以看[这里](CacheAPI)
-* @Cached注解的详细使用看[这里](Cached)
+* 关于方法缓存(@Cached, @CacheUpdate, @CacheInvalidate)的详细使用看[这里](MethodCache)
 * 详细的配置说明看[这里](Config)。
