@@ -2,6 +2,8 @@
     * introduce @CacheInvalidate and @CacheUpdate for removing or updating method cache
     * @Cached support specify key using SpEL in "key" attribute
     * bugfix: ClassCastException occurs when different application server connect to same remote cache server using different cacheType(CacheType.REMOTE or CacheType.BOTH).
+* 2.3.4 (2018-01-30)
+    * bugfix: ClassCastException occurs when different application server connect to same remote cache server using different cacheType(CacheType.REMOTE or CacheType.BOTH).
 * 2.3.3 (2018-01-11)
     * optimise auto refresh
     * Simplify tryLock implementation and enhance retry mechanism, add 3 parameters to CacheConfig: tryLockUnlockCount, tryLockInquiryCount, tryLockLockCount
