@@ -173,5 +173,5 @@ public class JetCacheConfig {
 # read more
 * [Initiate ```Cache``` instance using @CreateCache annotation](CreateCache)
 * [Basic Cache API](CacheAPI)
-* [Create method cache using @Cached annotation](Cached)
+* [Method cache using annotation(@Cached, @CacheUpdate, @CacheInvalidate)](Cached)
 * [Configuration details](Config)
