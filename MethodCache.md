@@ -8,11 +8,11 @@ public interface UserService {
     @Cached(name="userCache.", key="#userId", expire = 3600)
     User getUserById(long userId);
 
-    @CacheUpdate(name="userCache.", key="#user.userId")
-    User updateUser(User user);
+    @CacheUpdate(name="userCache.", key="#user.userId", value="#user")
+    void updateUser(User user);
 
     @CacheInvalidate(name="userCache.", key="#userId")
-    User deleteUser(long userId);
+    void deleteUser(long userId);
 }
 ```
 key使用Spring的[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html)脚本来指定。如果要使用参数名（比如这里的```key="#userId"```），项目编译设置target必须为1.8格式，并且指定javac的-parameters参数，否则就要使用```key="args[0]"```这样按下标访问的形式。
