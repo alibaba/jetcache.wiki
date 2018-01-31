@@ -21,6 +21,7 @@ key使用Spring的[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framewo
 
 
 @Cached注解和@CreateCache的属性非常类似，但是多几个：
+
 |属性|默认值|说明|
 | --- | --- | --- |
 |area|“default”|如果在配置中配置了多个缓存area，在这里指定使用哪个area|
@@ -37,6 +38,7 @@ key使用Spring的[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framewo
 |condition|未定义|使用[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html)指定条件，如果表达式返回true的时候才进行缓存|
 
 @CacheInvalidate注解说明：
+
 |属性|默认值|说明|
 | --- | --- | --- |
 |area|“default”|如果在配置中配置了多个缓存area，在这里指定使用哪个area，指向对应的@Cached定义。|
@@ -45,6 +47,7 @@ key使用Spring的[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framewo
 |condition|未定义|使用[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html)指定条件，如果表达式返回true才执行删除|
 
 @CacheUpdate注解说明：
+
 |属性|默认值|说明|
 | --- | --- | --- |
 |area|“default”|如果在配置中配置了多个缓存area，在这里指定使用哪个area，指向对应的@Cached定义。|
