@@ -1,18 +1,19 @@
-The method caching in JetCache is similar like Spring Cache. You add ```@Cached``` to a method to enable method result caching.
+The method caching in JetCache is similar like Spring Cache. JetCache provide naitve TTL support and two level cache support. 
 
-JetCache provide naitve TTL support and two level cache support. Since 2.4 ```@CacheUpdate``` and ```@CacheInvalidate``` are introduced for removing and updating method cache.
-
-Add ```@Cached``` on a method of a Spring bean to enable method caching. You can even add the annotation on the interface that the bean implements.
+Add ```@Cached``` on a method of a Spring bean to enable method caching. Since 2.4 ```@CacheUpdate``` and ```@CacheInvalidate``` are introduced for removing and updating method cache. You can even add the annotation on the interface that the bean implements.
 ```java
 public interface UserService {
-    @Cached(expire = 3600)
+    @Cached(name="userCache.", key="#userId", expire = 3600)
     User getUserById(long userId);
+
+    @CacheUpdate(name="userCache.", key="#user.userId", value="#user")
+    void updateUser(User user);
+
+    @CacheInvalidate(name="userCache.", key="#userId")
+    void deleteUser(long userId);
 }
 ```
-
-JetCache use ```keyConvertor``` to  convert the parameters (the number of parameters can be 0~n) to an binary string. Presently the only build-in keyConvertor is ```KeyConvertor.FASTJSON```, which require all parameters be a simple type(eg. int, java.lang.String, java.lang.Number, java.util.Date ) or a javabean has getter methods. 
-
-Note: Do not cache a method with a parameter which is a timestamp or a javabean contains a timestamp. The timestamp changes in every invoke, so the hit rate of cache access will be 0. 
+the ```key``` and ```value``` attribute use [SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html) script. To enable use parameter name such as ```key="#userId"```, you javac compiler target must be 1.8 and the ```-parameters``` should be set, otherwise use index to access parameters like ```key="args[0]"```.
 
 The attributes of ```@Cached``` are similar with ```@CreateCache``` except ```@Cached``` has more attributes:
 
