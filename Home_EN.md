@@ -7,7 +7,7 @@ Features of JetCache:
 * Create & configure ```Cache``` instance using annotation
 * Auto collect access statistics for Cache instance and method cache
 * The policy of key generation and value serialization can be customized
-* Auto Refresh (2.2+)
+* Distibuted cache auto refresh. Distributed lock. (2.2+)
 * Asynchronous access using Cache API (2.2+, with redis lettuce client)
 * Spring Boot support
 
