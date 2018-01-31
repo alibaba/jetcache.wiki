@@ -20,7 +20,8 @@ The attributes of ```@Cached``` are similar with ```@CreateCache``` except ```@C
 |attribute|default value|description|
 | --- | --- | --- |
 |area|“default”|If you want to use multi backend cache system, you can setup multi "cache area" in configuration, this attribute specifies the name of the "cache area" you want to use.|
-|name|undefined|The name of this ```Cache``` instance, optional. If you do not specify, JetCache will auto generate one. The name is used to display statistics information and as part of key prefix when using a remote cache. Do not assign same name to different ```@Cached``` annotation which with same area.|
+|name|undefined|The unique name of this ```Cache``` instance in an ```area```, optional. If you do not specify, JetCache will auto generate one. The name is used to display statistics information and as part of key prefix when using a remote cache. |
+|key|undefined|use [SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html) script to specify the key. If not specified, JetCache will auto generate one using all method parameters.|
 |expire|undefined|The expire time. Use global config if the attribute value is absent, and if the global config is not defined either, use infinity instead.|
 |timeUnit|TimeUnit.SECONDS|Specify the time unit of ```expire```|
 |cacheType|CacheType.REMOTE|Type of the ```Cache``` instance. May be CacheType.REMOTE, CacheType.LOCAL, CacheType.BOTH. Create a two level cache (local+remote) when value is CacheType.BOTH.|
@@ -29,6 +30,24 @@ The attributes of ```@Cached``` are similar with ```@CreateCache``` except ```@C
 |keyConvertor|undefined|Specify the key convertor. Used to convert the complex key object. The JetCache build-in ```keyConvertor``` are KeyConvertor.FASTJSON or KeyConvertor.NONE. NONE indicate do not convert, FASTJSON will use fastjson to convert key object to a string. Use global config if the attribute value is absent.|
 |enabled|true|Specify whether the method caching is enabled. If set to false, you can enable it in thread context using ```CacheContext.enableCache(Supplier<T> callback)```|
 |cacheNullValue|false|Specify whether a null value should be cached.|
+
+@CacheInvalidate attribute table:
+
+|attribute|default value|description|
+| --- | --- | --- |
+|area|“default”|If you want to use multi backend cache system, you can setup multi "cache area" in configuration, this attribute specifies the name of the "cache area" you want to use.|
+|name|undefined|The unique name of this ```Cache``` instance in an ```area```. refer to ```name``` of @Cached. |
+|key|undefined|use [SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html) script to specify the key.|
+
+@CacheUpdate attribute table:
+
+|attribute|default value|description|
+| --- | --- | --- |
+|area|“default”|If you want to use multi backend cache system, you can setup multi "cache area" in configuration, this attribute specifies the name of the "cache area" you want to use.|
+|name|undefined|The unique name of this ```Cache``` instance in an ```area```. refer to ```name``` of @Cached. |
+|key|undefined|use [SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html) script to specify the key.|
+|value|undefined|use [SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html) script to specify the value.|
+
 
 There are some attributes in the above table has no default value. JetCache will use global config when you not specify the value in annotation.
 See [Configuration details](Config) for more information about global config.
