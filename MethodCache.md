@@ -2,25 +2,30 @@
 
 JetCache方法缓存和SpringCache比较类似，它原生提供了TTL支持，以保证最终一致，并且支持二级缓存。JetCache2.4以后支持基于注解的缓存更新和删除。
 
-在spring环境下，使用@Cached注解可以为一个方法添加缓存，注解可以加在接口上也可以加在类上，加注解的类必须是一个spring bean，例如：
-
+在spring环境下，使用@Cached注解可以为一个方法添加缓存，@CacheUpdate用于更新缓存，@CacheInvalidate用于移除缓存元素。注解可以加在接口上也可以加在类上，加注解的类必须是一个spring bean，例如：
 ```java
 public interface UserService {
-    @Cached(expire = 3600)
+    @Cached(name="userCache.", key="#userId", expire = 3600)
     User getUserById(long userId);
+
+    @CacheUpdate(name="userCache.", key="#user.userId")
+    User updateUser(User user);
+
+    @CacheInvalidate(name="userCache.", key="#userId")
+    User deleteUser(long userId);
 }
 ```
+key使用Spring的SpEL脚本来指定。如果要使用参数名（比如这里的```key="#userId"```），项目编译设置target必须为1.8格式，并且指定javac的-parameters参数，否则就要使用```key="args[0]"```这样按下标访问的形式。
 
-方法缓存支持复杂的参数类型，也支持多参数，它使用keyConvertor将参数数组转换成底层缓存可以支持的key类型，当前唯一可用的keyConvertor是fastjson。fastjson使用getter/setter来分析类，因此复杂的参数类型也需要是一个javabean。
-
-注意参数中不要有时间戳之类的东西，否则是会影响命中率的。
+@CacheUpdate和@CacheInvalidate的name和area属性必须和@Cached相同，name属性还会用做cache的key前缀。
 
 @Cached注解和@CreateCache的属性非常类似，但是多几个
 
 |属性|默认值|说明|
 | --- | --- | --- |
 |area|“default”|如果在配置中配置了多个缓存area，在这里指定使用哪个area|
-|name|未定义|指定缓存的名称，不是必须的，如果没有指定，会使用类名+方法名。name会被用于远程缓存的key前缀。另外在统计中，一个简短有意义的名字会提高可读性。两个@Cached注解的area和name不能都相同。|
+|name|未定义|指定缓存的唯一名称，不是必须的，如果没有指定，会使用类名+方法名。name会被用于远程缓存的key前缀。另外在统计中，一个简短有意义的名字会提高可读性。|
+|key|未定义|指定key，如果没有指定会根据所有参数自动生成。|
 |expire|未定义| 超时时间。如果注解上没有定义，会使用全局配置，如果此时全局配置也没有定义，则为无穷大|
 |timeUnit|TimeUnit.SECONDS|指定expire的单位|
 |cacheType|CacheType.REMOTE|缓存的类型，包括CacheType.REMOTE、CacheType.LOCAL、CacheType.BOTH。如果定义为BOTH，会使用LOCAL和REMOTE组合成两级缓存|
