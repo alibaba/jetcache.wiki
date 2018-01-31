@@ -15,7 +15,7 @@ public interface UserService {
     User deleteUser(long userId);
 }
 ```
-key使用Spring的SpEL脚本来指定。如果要使用参数名（比如这里的```key="#userId"```），项目编译设置target必须为1.8格式，并且指定javac的-parameters参数，否则就要使用```key="args[0]"```这样按下标访问的形式。
+key使用Spring的[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/expressions.html)脚本来指定。如果要使用参数名（比如这里的```key="#userId"```），项目编译设置target必须为1.8格式，并且指定javac的-parameters参数，否则就要使用```key="args[0]"```这样按下标访问的形式。
 
 @CacheUpdate和@CacheInvalidate的name和area属性必须和@Cached相同，name属性还会用做cache的key前缀。
 
