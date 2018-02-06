@@ -12,9 +12,9 @@ CacheGetResult<UserDO> r = cache.GET(userId);
 这一行代码执行完以后，缓存操作可能还没有完成，如果此时调用r.isSuccess()或者r.getValue()或者r.getMessage()将会堵塞直到缓存操作完成。如果不想被堵塞，并且需要在缓存操作完成以后执行后续操作，可以这样做：
 ```java
 CompletionStage<ResultData> future = r.future();
-future.thenAccept(resultData -> {
-    if(resultData.getResultCode() == CacheResultCode.SUCCESS){
-        System.out.println(resultData.getData());
+future.thenRun(() -> {
+    if(r.isSuccess()){
+        System.out.println(r.getValue());
     }
 });
 ```
