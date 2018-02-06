@@ -18,7 +18,7 @@ any following call of r.isSuccess() or r.getValue() or r.getMessage() will block
 
 ```java
 CompletionStage<ResultData> future = r.future();
-future.thenRun(r -> {
+future.thenRun(() -> {
     if(r.isSuccess()){
         System.out.println(r.getValue());
     }
