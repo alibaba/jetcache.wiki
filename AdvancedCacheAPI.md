@@ -68,7 +68,7 @@ private Cache<String, Long> orderSumCache;
 public void init(){
     RefreshPolicy policy = RefreshPolicy.newPolicy(1, TimeUnit.MINUTES)
                           .stopRefreshAfterLastAccess(30, TimeUnit.MINUTES);
-    userCache.config().setLoader(this::loadOrderSumFromDatabase);
-    userCache.config().setRefreshPolicy(policy);
+    orderSumCache.config().setLoader(this::loadOrderSumFromDatabase);
+    orderSumCache.config().setRefreshPolicy(policy);
 }
 ```
