@@ -1,3 +1,7 @@
+* 2.4.1 (2018-02-06)
+    * add @CacheRefresh for automatically refresh method cache using annotation; remove unless attribute from @Cached
+    * bugfix: fix type bug in asynchronous API in 2.4.0 and 2.3.4
+    * bugfix: cacheNullValue config in RefreshCache does not work
 * 2.4.0 (2018-01-30)
     * introduce @CacheInvalidate and @CacheUpdate for removing or updating method cache
     * @Cached support specify key using SpEL in "key" attribute
