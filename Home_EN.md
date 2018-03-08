@@ -1,3 +1,5 @@
+[[/images/logo.png|JetCache logo]]
+
 ## Introduce
 JetCache is a Java cache abstraction which provides consistent use for various caching solutions. 
 Presently There are four implements: ```RedisCache```, ```TairCache```(not open source on github), ```CaffeineCache``` (in memory), a simple ```LinkedHashMapCache``` (in memory).

@@ -1,5 +1,7 @@
 [English](Home_EN)
 
+[[/images/logo.png|JetCache logo]]
+
 ## 简介
 JetCache是一个基于Java的缓存系统封装，提供统一的API和注解来简化缓存的使用。当前有四个实现，```RedisCache```、```TairCache```（此部分未在github开源）、```CaffeineCache```(in memory)和一个简易的```LinkedHashMapCache```(in memory)。
 主要特性:
