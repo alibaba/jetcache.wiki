@@ -1,4 +1,4 @@
-[[/images/logo.png|JetCache logo]]
+[[/images/logo_jetcache.png|JetCache logo]]
 
 ## Introduce
 JetCache is a Java cache abstraction which provides consistent use for various caching solutions. 
