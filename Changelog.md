@@ -1,4 +1,4 @@
-* 2.4.2 (2018-02-16)
+* 2.4.2 (2018-03-16)
     * fix #27, @CacheRefresh doesn't work if cacheType=CacheType.BOTH
     * fix duplicated statistic of load count in method cache
 * 2.4.1 (2018-02-06)
