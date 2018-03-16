@@ -1,3 +1,6 @@
+* 2.4.2 (2018-02-16)
+    * fix #27, @CacheRefresh doesn't work if cacheType=CacheType.BOTH
+    * fix duplicated statistic of load count in method cache
 * 2.4.1 (2018-02-06)
     * add @CacheRefresh for automatically refresh method cache using annotation; remove unless attribute from @Cached
     * bugfix: fix type bug in asynchronous API in 2.4.0 and 2.3.4
