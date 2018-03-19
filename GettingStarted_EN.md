@@ -38,7 +38,7 @@ This example using jedis to accessing redis:
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-starter-redis</artifactId>
-    <version>2.4.2</version>
+    <version>2.4.3</version>
 </dependency>
 ```
 Create a Spring Boot style configuration file application.yml and put it into the resource dir. 
@@ -90,12 +90,12 @@ This example using jedis to accessing redis:
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-anno</artifactId>
-    <version>2.4.2</version>
+    <version>2.4.3</version>
 </dependency>
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-redis</artifactId>
-    <version>2.4.2</version>
+    <version>2.4.3</version>
 </dependency>
 ```
 The following code configure JetCache using hand coding, then you can use @CreateCache and @Cached in you beans.

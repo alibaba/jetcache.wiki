@@ -1,3 +1,6 @@
+* 2.4.3 (2018-03-19)
+    * Optimise cache refresh with MultiLevelCache.
+    * Override close method for MultiLevelCache.
 * 2.4.2 (2018-03-16)
     * fix #27, @CacheRefresh doesn't work if cacheType=CacheType.BOTH
     * fix duplicated statistic of load count in method cache
