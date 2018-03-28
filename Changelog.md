@@ -1,3 +1,10 @@
+* 2.4.4 (2018-03-28)
+    * Automatically detect encode type before decode, so no error occurs after changing encoder/decoder for a remote cache.
+    * Add useIdentityNumber option to Encoder/Decoder
+    * Support using a Spring bean as KeyConvertor/ValueEncoder/ValueDecoder
+    * Add CacheNameGenerator, now you can customize your own CacheNameGenerator by overwriting SpringConfigProvider
+    * Fix bug: configProvider in CacheContext is not init properly
+    * Add areaInCacheName in GlobalCacheConfig
 * 2.4.3 (2018-03-19)
     * Optimise cache refresh with MultiLevelCache.
     * Override close method for MultiLevelCache.
