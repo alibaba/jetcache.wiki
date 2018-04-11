@@ -50,5 +50,15 @@ The attributes of ```@Cached``` are similar with ```@CreateCache``` except ```@C
 
 Note that remote cache operation related to @CacheUpdate and @CacheInvalidate may fail, so it is important to set the '''expire''' attribute.
 
+@CacheRefresh attribute table:
+
+|attribute|default value|description|
+| --- | --- | --- |
+|refresh|undefined|interval of refreshment|
+|timeUnit|TimeUnit.SECONDS|time unit|
+|stopRefreshAfterLastAccess|undefined|if specified, refresh action will stop if the associated key is not accessed after specified time unit|
+|refreshLockTimeout|60 seconds| the distributed lock timeout when cacheType is REMOTE or BOTH|
+
+
 There are some attributes in the above table has no default value. JetCache will use global config when you not specify the value in annotation.
 See [Configuration details](Config) for more information about global config.

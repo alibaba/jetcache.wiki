@@ -45,6 +45,7 @@ Create a Spring Boot style configuration file application.yml and put it into th
 ```
 jetcache:
   statIntervalMinutes: 15
+  areaInCacheName: false
   local:
     default:
       type: linkedhashmap
@@ -163,6 +164,7 @@ public class JetCacheConfig {
         globalCacheConfig.setLocalCacheBuilders(localBuilders);
         globalCacheConfig.setRemoteCacheBuilders(remoteBuilders);
         globalCacheConfig.setStatIntervalMinutes(15);
+        globalCacheConfig.setAreaInCacheName(false);
 
         return globalCacheConfig;
     }

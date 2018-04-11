@@ -2,6 +2,7 @@ Here is an example of yml config file in Spring Boot:
 ```
 jetcache:
   statIntervalMinutes: 15
+  areaInCacheName: false
   hiddenPackages: com.alibaba
   local:
     default:
@@ -45,6 +46,7 @@ The description of configuration listed in the below table:
 | configuration key | default value | description |
 | --- | --- | --- |
 | jetcache.statIntervalMinutes | 0 | Specify statistic interval, in minutes. 0 indicate no statistics.|
+| jetcache.areaInCacheName | true | jetcache-anno use *cache name* as remote cache key prefix, in jetcache 2.4.3 and previous version, it allways add *area name* in *cache name*. Since 2.4.4 we have this config item, for compatible reason default value is *true*. However *false* value are more reasonable for new project.|
 | jetcache.hiddenPackages | undefined | The package name startsWith(hiddenPackages) will be cut off in the generated cache instance name. |
 | jetcache.[local\|remote].${area}.type | undefined | Type of the backend cache system. Can be ```tair```, ```redis``` for remote cache ,or ```linkedhashmap```, ```caffeine``` for local cache. |
 | jetcache.[local\|remote].${area}.keyConvertor | undefined | Global config of key convertor. The only build-in key convertor is ```fastjson```. You can use ```none``` only in the case of ```@CreateCache(cacheType=CacheType.LOCAL)```, in this situation ```equals``` is used to distinguish key. Method caching must specify a keyConvertor|

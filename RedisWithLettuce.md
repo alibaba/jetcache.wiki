@@ -10,6 +10,7 @@ redis有多种java版本的客户端，JetCache2.2以前使用jedis客户端访�
 application.yml文件如下（这里省去了local相关的配置）：
 ```
 jetcache: 
+  areaInCacheName: false
   remote:
     default:
       type: redis.lettuce
@@ -21,6 +22,7 @@ jetcache:
 如果是集群：
 ```
 jetcache: 
+  areaInCacheName: false
   remote:
     default:
       type: redis.lettuce
@@ -84,6 +86,7 @@ public class JetCacheConfig {
         globalCacheConfig.setLocalCacheBuilders(localBuilders);
         globalCacheConfig.setRemoteCacheBuilders(remoteBuilders);
         globalCacheConfig.setStatIntervalMinutes(15);
+        globalCacheConfig.setAreaInCacheName(false);
 
         return globalCacheConfig;
     }

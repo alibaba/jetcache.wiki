@@ -5,6 +5,7 @@ yml配置文件案例（如果没使用springboot，直接配置GlobalCacheConfi
 ```
 jetcache:
   statIntervalMinutes: 15
+  areaInCacheName: false
   hiddenPackages: com.alibaba
   local:
     default:
@@ -48,6 +49,7 @@ jetcache:
 | 属性 | 默认值 | 说明 |
 | --- | --- | --- |
 | jetcache.statIntervalMinutes | 0 | 统计间隔，0表示不统计 |
+| jetcache.areaInCacheName | true | jetcache-anno把cacheName作为远程缓存key前缀，2.4.3以前的版本总是把areaName加在cacheName中，因此areaName也出现在key前缀中。2.4.4以后可以配置，为了保持远程key兼容默认值为true，但是新项目的话false更合理些。 |
 | jetcache.hiddenPackages | 无 | @Cached和@CreateCache自动生成name的时候，为了不让name太长，hiddenPackages指定的包名前缀被截掉 |
 | jetcache.[local\|remote].${area}.type | 无 | 缓存类型。tair、redis为当前支持的远程缓存；linkedhashmap、caffeine为当前支持的本地缓存类型 |
 | jetcache.[local\|remote].${area}.keyConvertor | 无 | key转换器的全局配置，当前只有一个已经实现的keyConvertor：```fastjson```。仅当使用@CreateCache且缓存类型为LOCAL时可以指定为```none```，此时通过equals方法来识别key。方法缓存必须指定keyConvertor|

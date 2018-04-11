@@ -59,4 +59,14 @@ key使用Spring的[SpEL](https://docs.spring.io/spring/docs/4.2.x/spring-framewo
 使用@CacheUpdate和@CacheInvalidate的时候，相关的缓存操作可能会失败（比如网络IO错误），所以指定缓存的超时时间是非常重要的。
 
 
+@CacheRefresh注解说明：
+
+|属性|默认值|说明|
+| --- | --- | --- |
+|refresh|未定义|刷新间隔|
+|timeUnit|TimeUnit.SECONDS|时间单位|
+|stopRefreshAfterLastAccess|未定义|指定该key多长时间没有访问就停止刷新，如果不指定会一直刷新|
+|refreshLockTimeout|60秒|类型为BOTH/REMOTE的缓存刷新时，同时只会有一台服务器在刷新，这台服务器会在远程缓存放置一个分布式锁，此配置指定该锁的超时时间|
+
+
 对于以上未定义默认值的参数，如果没有指定，将使用yml中指定的全局配置，全局配置请参考[配置说明](Config)。

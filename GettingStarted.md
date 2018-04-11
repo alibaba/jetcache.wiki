@@ -44,6 +44,7 @@ public interface UserService {
 ```
 jetcache:
   statIntervalMinutes: 15
+  areaInCacheName: false
   local:
     default:
       type: linkedhashmap
@@ -160,6 +161,7 @@ public class JetCacheConfig {
         globalCacheConfig.setLocalCacheBuilders(localBuilders);
         globalCacheConfig.setRemoteCacheBuilders(remoteBuilders);
         globalCacheConfig.setStatIntervalMinutes(15);
+        globalCacheConfig.setAreaInCacheName(false);
 
         return globalCacheConfig;
     }
