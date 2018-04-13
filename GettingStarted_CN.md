@@ -1,4 +1,4 @@
-[English](GettingStarted_EN)
+[English](GettingStarted)
 
 # 创建缓存实例
 通过@CreateCache注解创建一个缓存实例，默认超时时间是100秒
@@ -170,7 +170,7 @@ public class JetCacheConfig {
 ```
 
 # 进一步阅读
-* CreateCache的详细使用说明可以看[这里](CreateCache)
-* 使用@CacheCache创建的Cache接口实例，它的API使用可以看[这里](CacheAPI)
-* 关于方法缓存(@Cached, @CacheUpdate, @CacheInvalidate)的详细使用看[这里](MethodCache)
-* 详细的配置说明看[这里](Config)。
+* CreateCache的详细使用说明可以看[这里](CreateCache_CN)
+* 使用@CacheCache创建的Cache接口实例，它的API使用可以看[这里](CacheAPI_CN)
+* 关于方法缓存(@Cached, @CacheUpdate, @CacheInvalidate)的详细使用看[这里](MethodCache_CN)
+* 详细的配置说明看[这里](Config_CN)。

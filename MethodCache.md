@@ -1,3 +1,5 @@
+[中文版](MethodCache_CN)
+
 The method caching in JetCache is similar like Spring Cache. JetCache provide naitve TTL support and two level cache support. 
 
 Add ```@Cached``` on a method of a Spring bean to enable method caching. Since 2.4 ```@CacheUpdate``` and ```@CacheInvalidate``` are introduced for removing and updating method cache. You can even add the annotation on the interface that the bean implements.

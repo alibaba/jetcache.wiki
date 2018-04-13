@@ -1,3 +1,5 @@
+[中文版](CreateCache_CN)
+
 # Introduce
 
 You can use ```@CreateCache``` annotation to create and configure a ```Cache``` instance in a Spring Bean.

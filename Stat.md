@@ -1,3 +1,5 @@
+[中文版](Stat_CN)
+
 A statistic monitor has installed for the ```Cache``` instance created by ```@CreateCache``` and ```@Cached``` when 
 *jetcache.statIntervalMinutes* is greater than 0. The statistic data will be printed like below:
 ```

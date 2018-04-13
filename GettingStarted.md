@@ -1,3 +1,5 @@
+[中文版](GettingStarted_CN)
+
 # Create Cache instance
 Create a ```Cache``` instance using @CreateCache annotation with default TTL 100 seconds.
 ```java
