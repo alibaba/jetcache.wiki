@@ -36,8 +36,6 @@ Cache multiLevelCache = MultiLevelCacheBuilder.createMultiLevelCacheBuilder()
 ```
 实际上，使用MultiLevelCache可以创建多级缓存，它的构造函数接收的是一个Cache数组（可变参数）。
 
-注意如果构造了MultiLevelCache，就不要直接操作底下的L1、L2...缓存了，所有的操作都应该在MultiLevelCache进行。
-
 如果是2.2之前的版本：
 ```java
 Cache memoryCache = ...
@@ -61,7 +59,7 @@ cacheMonitorManager.start();
 ```
 首先创建一个CacheMonitor，每个DefaultCacheMonitor只能用于一个Cache。当DefaultCacheMonitorManager启动以后，会使用slf4j按指定的时间定期输出统计信息到日志中（简版输出格式参见[统计](Stat)），DefaultCacheMonitor构造时指定的名字会作为输出时cache的名字。
 
-在组装多级缓存的过程中，可以给每个缓存都用monitor包装一层，这样可以监控每一级的命中情况。
+在组装多级缓存的过程中，可以给每个缓存安装一个Monitor，这样可以监控每一级的命中情况。
 
 也可以自己对统计信息进行处理，调用下面的构造方法创建DefaultCacheMonitorManager：
 ```java
