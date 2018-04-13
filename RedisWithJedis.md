@@ -23,7 +23,7 @@ jetcache:
 如果需要直接操作JedisPool，可以通过以下方式获取
 ```java
 @Bean(name = "defaultPool")
-@DependsOn(RedisAutoConfiguration.AUTO_INIT_BEAN_NAME)//jetcache2.2
+@DependsOn(RedisAutoConfiguration.AUTO_INIT_BEAN_NAME)//jetcache2.2+
 //@DependsOn("redisAutoInit")//jetcache2.1
 public JedisPoolFactory defaultPool() {
     return new JedisPoolFactory("remote.default", JedisPool.class);
@@ -34,6 +34,8 @@ public JedisPoolFactory defaultPool() {
 @Autowired
 private Pool<Jedis> defaultPool;
 ```
+
+也可以用```Cache```接口上的```<T> T unwrap(Class<T> clazz)```方法来获取JedisPool，参见RedisCache.unwrap源代码。
 
 # 不使用spring boot
 ```java

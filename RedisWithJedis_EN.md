@@ -1,8 +1,9 @@
-redis有多种java版本的客户端，JetCache2.2以前使用jedis客户端访问redis。从JetCache2.2版本开始，增加了对luttece客户端的支持，jetcache的luttece支持提供了异步操作和redis集群支持。
+There are various client libraries for redis. JetCache support *jedis* and *lettuce*. 
+In JetCache, the lettuce client brings asynchronous access and cluster support. 
 
-如果选用jedis访问redis，对应的maven artifact是jetcache-redis和jetcache-starter-redis(spring boot)。
-# spring boot环境下的jedis支持
-application.yml文件如下（这里省去了local相关的配置）：
+Add *jetcache-redis* or *jetcache-starter-redis*(spring boot) to *pom.xml* if you choose to using jedis client.
+# with spring boot
+application.yml (without local cache configurations):
 ```
 jetcache: 
   areaInCacheName: false
@@ -20,22 +21,26 @@ jetcache:
       #masterName: mymaster
 ```
 
-如果需要直接操作JedisPool，可以通过以下方式获取
+```JedisPoolFactory``` used to get ```JedisPool``` as a Spring bean: 
 ```java
 @Bean(name = "defaultPool")
-@DependsOn(RedisAutoConfiguration.AUTO_INIT_BEAN_NAME)//jetcache2.2
+@DependsOn(RedisAutoConfiguration.AUTO_INIT_BEAN_NAME)//jetcache2.2+
 //@DependsOn("redisAutoInit")//jetcache2.1
 public JedisPoolFactory defaultPool() {
     return new JedisPoolFactory("remote.default", JedisPool.class);
 }
 ```
-然后可以直接使用
+
+Then you can inject an ```JedisPool``` to you bean using ```@Autowired```: 
 ```java
 @Autowired
 private Pool<Jedis> defaultPool;
 ```
 
-# 不使用spring boot
+The ```<T> T unwrap(Class<T> clazz)``` method of ```Cache``` can used to get ```JedisPool```.
+See code of RedisCache.unwrap for more detail.
+
+# without spring boot
 ```java
 @Configuration
 @EnableMethodCache(basePackages = "com.company.mypackage")
@@ -81,7 +86,8 @@ public class JetCacheConfig {
 ```
 
 # Builder API
-如果不通过@CreateCache和@Cached注解，可以通过下面的方式创建RedisCache。通过注解创建的缓存会自动设置keyPrefix，这里是手工创建缓存，对于远程缓存需要设置keyPrefix属性，以免不同Cache实例的key发生冲突。
+You can use builder API to build ```RedisCache``` if you don't want to use any annotation.
+The ```keyPrefix``` will add to key as prefix.
 ```java
 GenericObjectPoolConfig pc = new GenericObjectPoolConfig();
 pc.setMinIdle(2);
@@ -99,12 +105,14 @@ Cache<Long,OrderDO> orderCache = RedisCacheBuilder.createRedisCacheBuilder()
                 .buildCache();
 ```
 
-# 常见问题
-如果遇到这个错误
+# FAQ
+If this error occurs:
 ```
 java.lang.NoSuchMethodError: redis.clients.jedis.JedisPool.<init>(Lorg/apache/commons/pool2/impl/GenericObjectPoolConfig;Ljava/lang/String;IILjava/lang/String;ILjava/lang/String;Z)V
 ```
-请确保jedis的版本在2.9.0以上，spring boot 1.5以下版本的spring-boot-dependencies会引入较低版本的jedis，可以在自己的pom中强制直接依赖jedis版本2.9.0：
+Please make sure that the version of jedis is 2.9.0 or above.
+*spring-boot-dependencies* beyond Spring boot 1.5 may introduce old version of jedis.
+To depend jedis directly, add the below code to the pom.xml:
 ```xml
 <dependency>
     <groupId>redis.clients</groupId>
