@@ -96,7 +96,7 @@ public class MySpringBootApp {
     <version>2.4.4</version>
 </dependency>
 ```
-配置了这个JetCacheConfig类以后，可以只用@CreateCache和@Cached注解。
+配置了这个JetCacheConfig类以后，可以使用@CreateCache和@Cached注解。
 ```java
 package com.company.mypackage;
 
