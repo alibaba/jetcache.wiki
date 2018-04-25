@@ -31,7 +31,7 @@ The above code will execute callback in the thread which execute the asynchronou
 Note do not call any block method in the callback, since the callback is probably run in event-loop thread.
 
 Some lowercase API can also get the advantage of asynchronous capability since they have no return value (in a asynchronous enabled backend such as lettuce).
-For instance ```put``` and ```remove``` will return immediately, but ```get``` will not because ```get``` method need return a value.
+For instance ```put``` and ```removeAll``` will return immediately, but ```get``` will not because ```get``` method need return a value.
 
 # Auto load（read through）
 ```LoadingCache``` provide auto load capability (since 2.2). It is based on decorator pattern and implements ```Cache``` interface.
