@@ -34,6 +34,7 @@ JetCache需要JDK1.8、Spring Framework4.0.8以上版本。Spring Boot为可选�
 * [统计](Stat_CN)
 * [Builder](Builder_CN)：未使用Spring4（或未使用Spring）的时候，或通过Builder手工构造```Cache```
 * [开发者文档](DevNote_CN)
+* [升级和兼容性指南](Compatibility_CN)
 
 ## 依赖哪个jar？
 * jetcache-anno-api：定义jetcache的注解和常量，不传递依赖。如果你想把Cached注解加到接口上，又不希望你的接口jar传递太多依赖，可以让接口jar依赖jetcache-anno-api。
