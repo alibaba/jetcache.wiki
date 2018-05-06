@@ -35,7 +35,7 @@ Full features of JetCache:
 * [In-memory ```Cache``` implements: LinkedHashMapCache and CaffeineCache](Embedded)
 * [Statistics](Stat)
 * [Builder API](Builder): If you do not use Spring Framework or want to construct ```Cache``` instance by hand coding
-* [Compatibility] compatibility notes
+* [Compatibility notes](Compatibility) 
 
 ## which artifact should I use?
 * jetcache-anno-api: define annotation and constants, no transitive dependencies. If you want to add JetCache annotation to your API artifact without introduce a lot of dependencies, you use jetcache-anno-api. 
