@@ -1,3 +1,9 @@
+* 2.5.0 (2018-05-06)
+    * Compatibility Note: ClassCastException may occurs when upgrade directly from versions <=2.3.3 and MultiLevelCache(or cacheType=CacheType.BOTH) is used. To solve this problem, upgrade to 2.4.4 and deploy it to product env first, then upgrade to 2.5.0 or above. 
+    * Add penetration protect feature. Only one thread execute loader when cache miss. Add @CachePenetrationProtect. Affected methods include *AbstractCache#computeIfAbsent*, *LoadingCache#get*, *LoadingCache#getAll*.
+    * Allow set *expire* of local and remote sub cache respectively, in MultiLevelCache. Add *useExpireOfSubCache* to MultiLevelCache, add *localExpire* to @Cached and @CreateCache. This may break remote value compatibility of MultiLevelCache, version <=2.3.3
+    * Add targetClass to *NameGenerator.generateCacheName*, see #46
+    * Update minor version of dependencies
 * 2.4.4 (2018-03-28)
     * Automatically detect encode type before decode, so no error occurs after changing encoder/decoder for a remote cache.
     * Add useIdentityNumber option to Encoder/Decoder
