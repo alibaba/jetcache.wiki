@@ -1,3 +1,9 @@
+* 2.5.1 (2018-05-15)
+    * Add postCondition to @Cached
+    * Fix bug in LoadingCache that method getAll does not respect to cacheNullValue config
+    * Fix bug that null value put into cache when value script of @CacheUpdate evaluate fails
+    * Optimize memory performance of JavaValueEncoder and KryoValueEncoder
+    * Fix scope of JUnit4
 * 2.5.0 (2018-05-06)
     * Compatibility Note: ClassCastException may occurs when upgrade directly from versions <=2.3.3 and MultiLevelCache(or cacheType=CacheType.BOTH) is used. To solve this problem, upgrade to 2.4.4 and deploy it to product env first, then upgrade to 2.5.0 or above. 
     * Add penetration protect feature. Only one thread execute loader when cache miss. Add @CachePenetrationProtect. Affected methods include *AbstractCache#computeIfAbsent*, *LoadingCache#get*, *LoadingCache#getAll*.
