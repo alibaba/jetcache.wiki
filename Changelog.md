@@ -1,5 +1,6 @@
 * 2.5.1 (2018-05-15)
     * Add postCondition to @Cached
+    * @CacheUpdate and @CacheInvalidate now support reference method result in SpEL script
     * Fix bug in LoadingCache that method getAll does not respect to cacheNullValue config
     * Fix bug that null value put into cache when value script of @CacheUpdate evaluate fails
     * Optimize memory performance of JavaValueEncoder and KryoValueEncoder
