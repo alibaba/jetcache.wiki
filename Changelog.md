@@ -1,3 +1,5 @@
+* 2.5.2 (2018-05-30)
+    * Eliminate the warning log : "jetcache REMOVE return unexpected code: NOT_EXISTS"
 * 2.5.1 (2018-05-15)
     * Add postCondition to @Cached
     * @CacheUpdate and @CacheInvalidate now support reference method result in SpEL script
