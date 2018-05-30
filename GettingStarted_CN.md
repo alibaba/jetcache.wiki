@@ -37,7 +37,7 @@ public interface UserService {
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-starter-redis</artifactId>
-    <version>2.5.1</version>
+    <version>2.5.2</version>
 </dependency>
 ```
 配置一个spring boot风格的application.yml文件，把他放到资源目录中
@@ -84,16 +84,16 @@ public class MySpringBootApp {
 
 # 未使用SpringBoot的配置方式
 如果没有使用spring boot，可以按下面的方式配置（这里使用jedis客户端连接redis为例）。
-```
+```xml
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-anno</artifactId>
-    <version>2.5.1</version>
+    <version>2.5.2</version>
 </dependency>
 <dependency>
     <groupId>com.alicp.jetcache</groupId>
     <artifactId>jetcache-redis</artifactId>
-    <version>2.5.1</version>
+    <version>2.5.2</version>
 </dependency>
 ```
 配置了这个JetCacheConfig类以后，可以使用@CreateCache和@Cached注解。
