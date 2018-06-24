@@ -1,3 +1,8 @@
+* 2.5.3 (2018-06-24)
+    * Support read from slave for lettuce
+    * Fix spring boot placeholder problem (#99) 
+    * Fix compatibility with spring boot dev tools
+    * Add jetcache.enableMethodCache property
 * 2.5.2 (2018-05-30)
     * Eliminate the warning log : "jetcache REMOVE return unexpected code: NOT_EXISTS"
 * 2.5.1 (2018-05-15)
