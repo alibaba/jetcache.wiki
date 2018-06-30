@@ -1,3 +1,5 @@
+* 2.5.4 (2018-06-30)
+    * Fix problem: read from slave of a cluster
 * 2.5.3 (2018-06-24)
     * Support read from slave for lettuce
     * Fix spring boot placeholder problem (#99) 
