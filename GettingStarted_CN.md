@@ -31,7 +31,7 @@ public interface UserService {
 
 # 基本配置（使用Spring Boot）
 
-如果使用Spring Boot，可以按如下的方式配置。
+如果使用Spring Boot，可以按如下的方式配置（这里使用了jedis客户端连接redis，如果需要集群、读写分离、异步等特性支持请使用[lettuce](RedisWithLettuce_CN)客户端）。
 # POM
 ```xml
 <dependency>
