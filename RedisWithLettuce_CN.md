@@ -18,8 +18,12 @@ jetcache:
       type: redis.lettuce
       keyConvertor: fastjson
       uri: redis://127.0.0.1:6379/
+      #uri: redis-sentinel://127.0.0.1:26379,127.0.0.1:26380,127.0.0.1:26381/?sentinelMasterId=mymaster
+      #readFrom: slavePreferred
 ```
 如果使用sentinel做自动主备切换，uri可以配置为redis-sentinel://127.0.0.1:26379,127.0.0.1:26380,127.0.0.1:26381/?sentinelMasterId=mymaster
+
+readFrom的取值可以看[ReadFrom](https://github.com/lettuce-io/lettuce-core/blob/master/src/main/java/io/lettuce/core/ReadFrom.java)类的valueOf方法。
 
 如果是集群：
 ```
@@ -29,6 +33,7 @@ jetcache:
     default:
       type: redis.lettuce
       keyConvertor: fastjson
+      #readFrom: slavePreferred
       uri:
         - redis://127.0.0.1:7000
         - redis://127.0.0.1:7001
