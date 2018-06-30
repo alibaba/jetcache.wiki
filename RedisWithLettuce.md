@@ -17,6 +17,8 @@ jetcache:
       type: redis.lettuce
       keyConvertor: fastjson
       uri: redis://127.0.0.1:6379/
+      #uri: redis-sentinel://127.0.0.1:26379,127.0.0.1:26380,127.0.0.1:26381/?sentinelMasterId=mymaster
+      #readFrom: slavePreferred
 ```
 
 If redis server is configures using sentinel for HA, the uri can be ```redis-sentinel://127.0.0.1:26379,127.0.0.1:26380,127.0.0.1:26381/?sentinelMasterId=mymaster```
@@ -29,6 +31,7 @@ jetcache:
     default:
       type: redis.lettuce
       keyConvertor: fastjson
+      #readFrom: slavePreferred
       uri:
         - redis://127.0.0.1:7000
         - redis://127.0.0.1:7001
