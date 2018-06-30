@@ -34,7 +34,7 @@ public interface UserService {
 ```
 
 # Basic configuration (using Spring Boot)
-This example using jedis to accessing redis: 
+This example using jedis to accessing redis(or you can consider using [lettuce](RedisWithLettuce) client for more capabilities): 
 # POM
 ```xml
 <dependency>
