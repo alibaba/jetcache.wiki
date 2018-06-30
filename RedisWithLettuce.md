@@ -21,7 +21,9 @@ jetcache:
       #readFrom: slavePreferred
 ```
 
-If redis server is configures using sentinel for HA, the uri can be ```redis-sentinel://127.0.0.1:26379,127.0.0.1:26380,127.0.0.1:26381/?sentinelMasterId=mymaster```
+If redis server is configures using sentinel for HA, the uri can be ```redis-sentinel://127.0.0.1:26379,127.0.0.1:26380,127.0.0.1:26381/?sentinelMasterId=mymaster```.
+
+The definition of readFrom can be found in ```valueOf``` method of [https://github.com/lettuce-io/lettuce-core/blob/master/src/main/java/io/lettuce/core/ReadFrom.java](ReadFrom) class.
 
 If redis server is a cluster:
 ```
