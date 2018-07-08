@@ -1,3 +1,5 @@
+* 2.5.5 (2018-07-08)
+    * Fix bug with expireAfterAccess config
 * 2.5.4 (2018-06-30)
     * Fix problem: read from slave of a cluster
 * 2.5.3 (2018-06-24)
