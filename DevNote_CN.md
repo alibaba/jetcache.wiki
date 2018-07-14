@@ -17,6 +17,8 @@ docker run --rm -it --network host areyouok/redis-cluster
 接下来mvn clean test可以跑通所有测试，如果在IDE里面，可能还需要给javac设置-parameters参数。
 需要注意的是机器繁忙时单元测试有可能会失败，因为很多单元测试使用了sleep，为了不让单元测试运行的时间过长，sleep的时间都设置的比较短，这样机器卡顿时可能导致检查失败，不过对于正常机器这并不经常发生。
 
+运行所有的单元测试可能需要几分钟。
+
 # 源代码阅读
 jetcache分为两部分，一部分是Cache API以及实现，另一部分是注解支持。
 
