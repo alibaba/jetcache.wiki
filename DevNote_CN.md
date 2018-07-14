@@ -8,9 +8,9 @@ clone下来以后，可以按maven项目导入idea或eclipse。
 ```
 docker run --rm -it -p 6379-6381:6379-6381 -p 26379-26381:26379-26381 areyouok/redis-sentinel
 ```
-如果用Linux作为开发机，用下面的命令运行运行redis + sentinel + cluster：
+如果用Linux作为开发机，用下面的命令运行运行redis + sentinel + cluster(即linux下自动会多做cluster相关的测试)：
 ```
-docker run --rm -it --network host  areyouok/redis-sentinel
+docker run --rm -it --network host areyouok/redis-sentinel
 docker run --rm -it --network host areyouok/redis-cluster
 ```
 
