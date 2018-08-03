@@ -1,3 +1,5 @@
+* 2.5.6 (2018-08-04)
+    * Fix compatibility between JavaValueDecoder and spring boot dev tools
 * 2.5.5 (2018-07-08)
     * Fix bug with expireAfterAccess config
 * 2.5.4 (2018-06-30)
