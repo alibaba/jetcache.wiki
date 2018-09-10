@@ -1,3 +1,6 @@
+* 2.5.7 (2018-09-10)
+    * LoadingCache use batch update when penetration protect is disabled
+    * Add multi support to @CacheInvalidate and @CacheUpdate
 * 2.5.6 (2018-08-04)
     * Fix compatibility between JavaValueDecoder and spring boot dev tools
 * 2.5.5 (2018-07-08)
