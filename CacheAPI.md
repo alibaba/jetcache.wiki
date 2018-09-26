@@ -59,9 +59,9 @@ Here is an example:
 ```
 Here is a simpler way that you never forget ```if(lock != null)```:
 ```java
-  boolean hasRun = tryLockAndRun("MyKey",100, TimeUnit.SECONDS), () -> {
+  boolean hasRun = tryLockAndRun("MyKey",100, TimeUnit.SECONDS, () -> {
     // do something
-  };
+  });
 ```
 When the cache system is distributed, the ```tryLock``` will carefully auto retry when network fails, and it never release a lock that the current machine doesn't hold. Using ```tryLock``` or ```tryLockAndRun``` are much easier than make your own lock based on a cache system.
 Be keep in mind that the distributed lock based on a cache system is non-strict, 
