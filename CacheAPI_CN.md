@@ -55,9 +55,9 @@ boolean tryLockAndRun(K key, long expire, TimeUnit timeUnit, Runnable action)
 ```
 上面的代码有个潜在的坑是忘记判断if(lock!=null)，所以一般可以直接用tryLockAndRun更加简单
 ```java
-  boolean hasRun = tryLockAndRun("MyKey",100, TimeUnit.SECONDS), () -> {
+  boolean hasRun = tryLockAndRun("MyKey",100, TimeUnit.SECONDS, () -> {
     // do something
-  };
+  });
 ```
 tryLock内部会在访问远程缓存失败时重试，会自动释放，而且不会释放不属于自己的锁，比你自己做这些要简单。当然，基于远程缓存实现的任何分布式锁都不会是严格的分布式锁，不能和基于ZooKeeper或Consul做的锁相比。
 
