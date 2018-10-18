@@ -67,6 +67,9 @@ public class JetCacheConfig {
     @Bean
     public RedisClient redisClient(){
         RedisClient client = RedisClient.create("redis://127.0.0.1");
+        client.setOptions(ClientOptions.builder().
+               disconnectedBehavior(ClientOptions.DisconnectedBehavior.REJECT_COMMANDS)
+               .build());
         return client;
     }
 
