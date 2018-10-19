@@ -1,3 +1,9 @@
+* 2.5.9 (2018-10-19)
+    * async operation timeout support for lettuce
+    * fast fail setting for RedisLettuceAutoConfiguration
+    * compatibility for Java 11 during build process
+* 2.5.8 (2018-10-16)
+    * Compatibility for SpringFramework 5.1
 * 2.5.7 (2018-09-10)
     * LoadingCache use batch update when penetration protect is disabled
     * Add multi support to @CacheInvalidate and @CacheUpdate
