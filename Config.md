@@ -5,7 +5,7 @@ Here is an example of yml config file in Spring Boot:
 jetcache:
   statIntervalMinutes: 15
   areaInCacheName: false
-  hiddenPackages: com.alibaba
+  hidePackages: com.alibaba
   local:
     default:
       type: caffeine

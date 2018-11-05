@@ -6,7 +6,7 @@ yml配置文件案例（如果没使用springboot，直接配置GlobalCacheConfi
 jetcache:
   statIntervalMinutes: 15
   areaInCacheName: false
-  hiddenPackages: com.alibaba
+  hidePackages: com.alibaba
   local:
     default:
       type: caffeine
