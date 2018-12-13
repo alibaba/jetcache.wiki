@@ -1,3 +1,6 @@
+* 2.5.10.1 (2018-12-13)
+    * bug fix: CacheResultCode returned in RedisLettuceCache.PUT_ALL method is not correct (allways SUCCESS).
+    * bug fix: cacheNullValue doesn't work for CacheType.BOTH in Cached annotation.
 * 2.5.9 (2018-10-19)
     * async operation timeout support for lettuce
     * fast fail setting for RedisLettuceAutoConfiguration
