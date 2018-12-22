@@ -6,6 +6,32 @@ JetCache暂未支持AspectJ。
 
 一个替代方法是，在bean中通过```@Autowired```注入它自己，然后在用注入的实例代替this来调用。
 
+## @Cached的key、condition等表达式中使用参数名以后缓存没有生效
+javac编译器需要指定-parameters参数以后才会把参数名信息写入到字节码中，然后才能被反射机制读取，默认情况下这个参数是没有指定的。
+
+pom中的指定方式：
+```xml
+<plugins>
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.7.0</version>
+        <configuration>
+            <source>1.8</source>
+            <target>1.8</target>
+            <compilerArgument>-parameters</compilerArgument>
+        </configuration>
+    </plugin>
+</plugins>
+```
+如果你在IDE中运行程序，光在pom中指定还不够。
+
+在IntelliJ IDEA中设置：
+[[/images/faq_1.png|Set javac -parameters in IntelliJ IDEA]]
+
+在Eclipse中设置：
+[[/images/faq_2.png|Set javac -parameters in Eclipse]]
+
 ## 如何定制自己的序列化器
 在Cached和CreateCache上的serialPolicy可以指向一个Spring Bean。
 做一个类实现SerialPolicy接口，在Spring Context中创建该类的实例（假设名字为myBean），在Cached和CreateCache注解上设置serialPolicy="bean:myBean"即可。
