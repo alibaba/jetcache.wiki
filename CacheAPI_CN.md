@@ -55,7 +55,7 @@ boolean tryLockAndRun(K key, long expire, TimeUnit timeUnit, Runnable action)
 ```
 上面的代码有个潜在的坑是忘记判断if(lock!=null)，所以一般可以直接用tryLockAndRun更加简单
 ```java
-  boolean hasRun = tryLockAndRun("MyKey",100, TimeUnit.SECONDS, () -> {
+  boolean hasRun = cache.tryLockAndRun("MyKey",100, TimeUnit.SECONDS, () -> {
     // do something
   });
 ```
