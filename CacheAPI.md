@@ -59,7 +59,7 @@ Here is an example:
 ```
 Here is a simpler way that you never forget ```if(lock != null)```:
 ```java
-  boolean hasRun = tryLockAndRun("MyKey",100, TimeUnit.SECONDS, () -> {
+  boolean hasRun = cache.tryLockAndRun("MyKey",100, TimeUnit.SECONDS, () -> {
     // do something
   });
 ```
