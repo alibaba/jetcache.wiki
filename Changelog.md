@@ -1,3 +1,7 @@
+* 2.5.11 (2019-01-20)
+    * Fix dulipcated init with lettuce 4
+    * Fix dead lock with @CachePenetrationProtect in some conditions
+    * Fix duplicated aop proxy in some conditions (multi advisor)
 * 2.5.10.1 (2018-12-13)
     * bug fix: CacheResultCode returned in RedisLettuceCache.PUT_ALL method is not correct (allways SUCCESS).
     * bug fix: cacheNullValue doesn't work for CacheType.BOTH in Cached annotation.
