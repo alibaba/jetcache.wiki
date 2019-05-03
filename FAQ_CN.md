@@ -65,6 +65,6 @@ jetcache老版本中是有三个序列化器的：java、kryo、fastjson。
 
 https://github.com/alibaba/jetcache/blob/master/samples/simple-samples/src/main/java/FastjsonValueEncoder.java
 
-https://github.com/alibaba/jetcache/blob/master/samples/simple-samples/src/main/java/FastjsonValueDncoder.java
+https://github.com/alibaba/jetcache/blob/master/samples/simple-samples/src/main/java/FastjsonValueDecoder.java
 
 useIdentityNumber属性用于修改serialPolicy以后的值兼容（比如serialPolicy改成新的了，redis里面还是旧的）。
