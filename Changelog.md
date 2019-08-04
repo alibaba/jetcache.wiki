@@ -1,3 +1,5 @@
+* 2.5.14 (2019-08-04)
+    * Add cache refresh mechanism to computeIfAbsent method.
 * 2.5.13 (2019-06-21)
     * add MockRemoteCache to jetcache-core for unit test
     * improve cache initialization in CacheManager
