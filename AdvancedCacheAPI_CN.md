@@ -28,7 +28,7 @@ Cache<Long,UserDO> userCache = LinkedHashMapCacheBuilder.createLinkedHashMapCach
                 .loader(key -> loadUserFromDatabase(key))
                 .buildCache();
 ```
-LoadingCache的get和getAll方法，在缓存未命中的情况下，会调用loader，如果loader抛出一场，get和getAll会抛出CacheInvokeException。
+LoadingCache的get和getAll方法，在缓存未命中的情况下，会调用loader，如果loader抛出异常，get和getAll会抛出CacheInvokeException。
 
 需要注意
 1. GET、GET_ALL这类大写API只纯粹访问缓存，不会调用loader。
