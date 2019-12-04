@@ -40,20 +40,7 @@ jetcache-anno提供了注解支持，顺着这两个注解类看就可以了：
 Spring Boot方式的配置支持都在jetcache-starter里面。
 
 
-# 使用snapshot版本（一般来说很少发布snapshot版本）
-使用snapshot版本，在自己的pom里面加上：
-```xml
-    <repositories>
-        <repository>
-            <id>sonatype-nexus-snapshots</id>
-            <name>Sonatype Nexus Snapshots</name>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
+# 修改版本号以便发布自己的snapshot版本
+```
+mvn versions:set -DnewVersion=x.x.x-SNAPSHOT
 ```
