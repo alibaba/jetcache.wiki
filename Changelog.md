@@ -1,3 +1,5 @@
+* 2.5.16 (2019-12-27)
+    * Fix spel compiler problem
 * 2.5.15 (2019-11-09)
     * Update jedis to 2.10.2 and fastjson to 1.2.62
     * Optimise penetration protect
