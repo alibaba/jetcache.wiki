@@ -4,17 +4,17 @@ clone下来以后，可以按maven项目导入idea或eclipse。
 
 # 单元测试配置
 跑通单元测试，需要在本地运行redis，先安装docker。
-如果开发环境是Mac或Windows，用下面的命令运行redis + sentinel：
+
+如果使用命令行或Linux，请参考源代码根目录下的building.txt，这样会运行最完整的单元测试。
+
+如果使用Windows或者Mac开发，并且想在IDE里面运行，先用下面的命令运行redis + sentinel：
 ```
 docker run --rm -it -p 6379-6381:6379-6381 -p 26379-26381:26379-26381 areyouok/redis-sentinel
 ```
-如果用Linux作为开发机，用下面的命令运行运行redis + sentinel + cluster(即linux下自动会多做cluster相关的测试)：
-```
-docker run --rm -it --network host areyouok/redis-sentinel
-docker run --rm -it --network host areyouok/redis-cluster
-```
+然后就可以在IDE中运行测试（不包括redis cluster的测试）。
 
-接下来mvn clean test可以跑通所有测试，如果在IDE里面，可能还需要给javac设置-parameters参数。
+在IDE里面，可能还需要给javac设置-parameters参数。
+
 需要注意的是机器繁忙时单元测试有可能会失败，因为很多单元测试使用了sleep，为了不让单元测试运行的时间过长，sleep的时间都设置的比较短，这样机器卡顿时可能导致检查失败，不过对于正常机器这并不经常发生。
 
 运行所有的单元测试可能需要几分钟。
