@@ -1,3 +1,10 @@
+* 2.6.0 (2020-03-28)
+    * (incompatible) GET/GET_ALL method of RefreshCache will not trigger auto refresh
+    * Integrate with spring-data-redis
+    * Remove lettuce 4 support
+    * Upgrade jedis to 3.1.0. Jedis 2.9 is not supported.
+    * Simplify customization of CacheMonitor/MetricsCallback, KeyConvertor, ValueEncoder/Decoder, CacheNameGeneratoradd CacheMessagePublisher 
+    * Rename DefaultCacheMonitorManager to DefaultMetricsManager, rename statCallback to metricsCallback
 * 2.5.16 (2019-12-27)
     * Fix spel compiler problem
 * 2.5.15 (2019-11-09)
