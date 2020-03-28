@@ -108,18 +108,3 @@ Cache<Long,OrderDO> orderCache = RedisCacheBuilder.createRedisCacheBuilder()
                 .buildCache();
 ```
 
-# FAQ
-If this error occurs:
-```
-java.lang.NoSuchMethodError: redis.clients.jedis.JedisPool.<init>(Lorg/apache/commons/pool2/impl/GenericObjectPoolConfig;Ljava/lang/String;IILjava/lang/String;ILjava/lang/String;Z)V
-```
-Please make sure that the version of jedis is 2.9.0 or above.
-*spring-boot-dependencies* beyond Spring boot 1.5 may introduce old version of jedis.
-To depend jedis directly, add the below code to the pom.xml:
-```xml
-<dependency>
-    <groupId>redis.clients</groupId>
-    <artifactId>jedis</artifactId>
-    <version>2.9.0</version>
-</dependency>
-```
