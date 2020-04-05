@@ -41,12 +41,24 @@ The *loadTime* is computed only in 2 scenarios:
 
 The output of statistics can be customized:
 ```java
+    // for 2.6+
+    @Bean
+    public Consumer<StatInfo> metricsCallback() {
+        public Consumer<StatInfo> statCallback() {
+            // return new StatInfoLogger(false);
+            ... // 实现自己的logger
+        }
+    }
+
+```
+```java
+    // for 2.5
     @Bean
     public SpringConfigProvider springConfigProvider() {
         return new SpringConfigProvider(){
             public Consumer<StatInfo> statCallback() {
                 // return new StatInfoLogger(false);
-                ... // implement your logger
+                ... // 实现自己的logger
             }
         };
     }
