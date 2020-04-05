@@ -37,6 +37,18 @@ default_TopicManager.getTopicList_remote             |      0.02|100.00%|       
 
 如果需要定制输出，可以这样做:
 ```java
+    // for 2.6+
+    @Bean
+    public Consumer<StatInfo> metricsCallback() {
+        public Consumer<StatInfo> statCallback() {
+            // return new StatInfoLogger(false);
+            ... // 实现自己的logger
+        }
+    }
+
+```
+```java
+    // for 2.5
     @Bean
     public SpringConfigProvider springConfigProvider() {
         return new SpringConfigProvider(){
