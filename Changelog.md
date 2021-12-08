@@ -1,3 +1,9 @@
+* 2.6.1 (2021-12-08)
+    * (#573) use custom bean as convertor or encoder/decoder may cause NPE
+    * (#593) Cache key prefix can dynamic change in runtime
+    * (#605) Fix concurrent problem of CacheResult
+    * (#618) Optimise penetration protect: eliminate duplicate load in some concurrent case
+    * update fastjson to 1.2.76
 * 2.6.0 (2020-03-28)
     * (incompatible) GET/GET_ALL method of RefreshCache will not trigger auto refresh
     * Integrate with spring-data-redis
