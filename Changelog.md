@@ -1,3 +1,5 @@
+* 2.6.2 (2021-12-22)
+    * Fix #627: use spring boot starter may have a null key prefix (in 2.6.1)
 * 2.6.1 (2021-12-08)
     * (#573) use custom bean as convertor or encoder/decoder may cause NPE
     * (#593) Cache key prefix can dynamic change in runtime
