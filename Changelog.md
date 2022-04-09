@@ -1,3 +1,8 @@
+* 2.6.3 (2022-04-09)
+    * Fix loop dependency (especially with spring boot 2.6+)
+    * Fix potential NPE when context class loader is null
+    * CacheManager now support @CreateCache annotation
+    * Remove useless code
 * 2.6.2 (2021-12-22)
     * Fix #627: use spring boot starter may have a null key prefix (in 2.6.1)
 * 2.6.1 (2021-12-08)
