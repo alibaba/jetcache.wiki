@@ -1,3 +1,5 @@
+* 2.6.4 (2022-04-17)
+    * Add cluster mode for spring boot auto configuration when there is only one uri
 * 2.6.3 (2022-04-09)
     * Fix loop dependency (especially with spring boot 2.6+)
     * Fix potential NPE when context class loader is null
