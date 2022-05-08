@@ -1,3 +1,8 @@
+* 2.7.0.M1 (2022-05-08)
+    * New feature: support invalidate local cache when MultiLevelCache put/remove. Add syncLocal property to Cached/CreateCache annotation.
+    * Upgrade jedis to 4.2.2, notice that spring boot 2.6.6 need jedis 3.x
+    * Add support for JedisCluster (jedis 4+ is required)
+    * Fix LoadingCache.getAll() not cache null value (#652)
 * 2.6.4 (2022-04-17)
     * Add cluster mode for spring boot auto configuration when there is only one uri
 * 2.6.3 (2022-04-09)
