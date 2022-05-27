@@ -1,3 +1,7 @@
+* 2.6.5 (2022-05-27)
+    * Fix cache.getAll() not cache null value (#652)
+    * Upgrade fastjson to 1.2.83
+    * Support jackson as key convertor
 * 2.7.0.M1 (2022-05-08)
     * New feature: support invalidate local cache when MultiLevelCache put/remove. Add syncLocal property to Cached/CreateCache annotation.
     * Upgrade jedis to 4.2.2, notice that spring boot 2.6.6 need jedis 3.x
