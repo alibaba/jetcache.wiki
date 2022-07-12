@@ -1,3 +1,6 @@
+* 2.6.6 (2022-07-12)
+    * Add lettuce cluster topology refresh config for auto configuration. (#670)
+    * Fix ExpressionUtil always return false issue (#682)
 * 2.6.5 (2022-05-27)
     * Fix cache.getAll() not cache null value (#652)
     * Upgrade fastjson to 1.2.83
