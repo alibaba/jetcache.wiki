@@ -1,3 +1,20 @@
+* 2.7.0.M2 (2022-07-18) (compare to 2.7.0.M1)
+    * New feature: add redisson support
+    * New feature: add local cache invalidate notification for lettuce/spring-data/redisson 
+    * add SquashedLogger to improve exception log 
+    * upgrade fastjson/spring/jedis/slf4j/logback-classic, make mvel dependency optional
+    * support jackson as key convertor
+    * eliminate ClassCastException when some properties are set in auto-configuration initialization
+    * add lettuce cluster topology refresh config for auto configuration. (#670)
+    * Fix: auto-configuration not set key convertor for RedisBroadcastManage (#674)
+    * Fix ExpressionUtil always return false issue (#682)
+    * Fix RedisLettuceCache not catch and log decode exception during GET/GET_ALL. (#688)
+    * move wiki documents to source repository
+    * add some sample code
+* 2.6.7 (2022-07-18)
+    * Fix RedisLettuceCache not catch and log decode exception during GET/GET_ALL. (#688)
+    * move wiki documents to source repository
+    * add some sample code
 * 2.6.6 (2022-07-12)
     * Add lettuce cluster topology refresh config for auto configuration. (#670)
     * Fix ExpressionUtil always return false issue (#682)
@@ -5,8 +22,8 @@
     * Fix cache.getAll() not cache null value (#652)
     * Upgrade fastjson to 1.2.83
     * Support jackson as key convertor
-* 2.7.0.M1 (2022-05-08)
-    * New feature: support invalidate local cache when MultiLevelCache put/remove. Add syncLocal property to Cached/CreateCache annotation.
+* 2.7.0.M1 (2022-05-08) (compare to 2.6.4)
+    * New feature: support invalidate local cache when MultiLevelCache put/remove. Add syncLocal property to Cached/CreateCache annotation. jedis support the feature in this release. 
     * Upgrade jedis to 4.2.2, notice that spring boot 2.6.6 need jedis 3.x
     * Add support for JedisCluster (jedis 4+ is required)
     * Fix LoadingCache.getAll() not cache null value (#652)
