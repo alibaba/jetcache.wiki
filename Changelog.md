@@ -8,7 +8,7 @@
     * compatibility: make kryo/fastjson dependency optional, new dependency kryo5/jackson is also optional, fastjson2 is not optional (it is default key convertor) 
     * compatibility: change GlobalCacheConfig.areaInCacheName default value to false
     * compatibility: Remove CacheManager.defaultManager() method, some internal public methods changed
-    * see /docs/${lang}/Compatibility.md for more notes of compatibility
+    * see ${source}/docs/${lang}/Compatibility.md for more notes of compatibility
 * 2.7.0.M2 (2022-07-18) (compare to 2.7.0.M1)
     * New feature: add redisson support
     * New feature: add local cache invalidate notification for lettuce/spring-data/redisson 
