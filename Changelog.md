@@ -1,4 +1,4 @@
-* 2.7.0.RC (ing) (compare to 2.7.0.M2)
+* 2.7.0.RC (2022-08-05) (compare to 2.7.0.M2)
     * new feature: add CacheManager.getOrCreateCache(QuickConfig) to replace CreateCache annotation, the CreateCache annotation is deprecated
     * fix problem in local cache invalidate notification
     * support kryo5/fastjson2/jackson as value encoder/decoder, fastjson2/jackson is not register by default
@@ -8,6 +8,7 @@
     * compatibility: make kryo/fastjson dependency optional, new dependency kryo5/jackson is also optional, fastjson2 is not optional (it is default key convertor) 
     * compatibility: change GlobalCacheConfig.areaInCacheName default value to false
     * compatibility: Remove CacheManager.defaultManager() method, some internal public methods changed
+    * see /docs/${lang}/Compatibility.md for more notes of compatibility
 * 2.7.0.M2 (2022-07-18) (compare to 2.7.0.M1)
     * New feature: add redisson support
     * New feature: add local cache invalidate notification for lettuce/spring-data/redisson 
