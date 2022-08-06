@@ -1,3 +1,6 @@
+* 2.7.0.RC3 (2022-08-06) (compare to 2.7.0.RC)
+    * fix cache load and refresh problem for SimpleCacheManager.getOrCreateCache()
+    * look source_code/docs/language/Compatibility.md for more notes
 * 2.7.0.RC (2022-08-05) (compare to 2.7.0.M2)
     * new feature: add CacheManager.getOrCreateCache(QuickConfig) to replace CreateCache annotation, the CreateCache annotation is deprecated
     * fix problem in local cache invalidate notification
