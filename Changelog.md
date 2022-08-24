@@ -1,3 +1,6 @@
+* 2.7.0 (2022-08-24) (compare to 2.7.0.RC3)
+    * (#705) fix bean name of CacheManager conflict with spring cache
+    * fix: the parse in SpringConfigProvider is not SpringXXXParser instance by default.
 * 2.7.0.RC3 (2022-08-06) (compare to 2.7.0.RC)
     * fix cache load and refresh problem for SimpleCacheManager.getOrCreateCache()
     * look source_code/docs/language/Compatibility.md for more notes
