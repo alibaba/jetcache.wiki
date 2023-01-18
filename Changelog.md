@@ -1,3 +1,11 @@
+* 2.7.3 (2023-01-18)
+    * Key converter which implements ```KeyConvertor``` interface (not Function<Object,Object>) can process byte[] and String.
+* 2.7.2 (2022-12-20)
+    * add support for spring-boot3, spring-framework6
+    * update encoder/decoder for redisson implementation, incompatible with 2.7.1
+    * upgrade fastjson2 to 2.0.21
+* 2.7.1 (2022-11-12)
+    * update dependencies and docs
 * 2.7.0 (2022-08-24) (compare to 2.7.0.RC3)
     * (#705) fix bean name of CacheManager conflict with spring cache
     * fix: the parse in SpringConfigProvider is not SpringXXXParser instance by default.
