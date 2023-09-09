@@ -1,5 +1,5 @@
 * 2.7.4 (2023-09-09)
-    * improve spring-boot 3 compatibility and use spring-boot3/spring-framework6 as default dependency, remove javax.annotation:javax.annotation-api
+    * improve spring-boot 3 compatibility and use spring-boot3/spring-framework6 as default dependency, remove javax.annotation:javax.annotation-api ([#783](https://github.com/alibaba/jetcache/pull/783) and more)
     * allow custom AutoConfigureBeans [#783](https://github.com/alibaba/jetcache/pull/783)
     * fix: log wrong exception when decode failed [#806](https://github.com/alibaba/jetcache/pull/806)
     * bump fastjson2 / jedis / lettuce / slf4j / logback / jackson
