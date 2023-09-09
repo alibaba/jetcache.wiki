@@ -1,3 +1,8 @@
+* 2.7.4 (2023-09-09)
+    * improve spring-boot 3 compatibility and use spring-boot3/spring-framework6 as default dependency, remove javax.annotation:javax.annotation-api
+    * allow custom AutoConfigureBeans [#783](https://github.com/alibaba/jetcache/pull/783)
+    * fix: log wrong exception when decode failed [#806](https://github.com/alibaba/jetcache/pull/806)
+    * bump fastjson2 / jedis / lettuce / slf4j / logback / jackson
 * 2.7.3 (2023-01-18)
     * Key converter which implements ```KeyConvertor``` interface (not Function<Object,Object>) can process byte[] and String.
 * 2.7.2 (2022-12-20)
