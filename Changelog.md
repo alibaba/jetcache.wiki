@@ -3,6 +3,7 @@
     * allow custom AutoConfigureBeans [#783](https://github.com/alibaba/jetcache/pull/783)
     * fix: log wrong exception when decode failed [#806](https://github.com/alibaba/jetcache/pull/806)
     * bump fastjson2 / jedis / lettuce / slf4j / logback / jackson
+    * fix: thread id generation has concurrent problem
 * 2.7.3 (2023-01-18)
     * Key converter which implements ```KeyConvertor``` interface (not Function<Object,Object>) can process byte[] and String.
 * 2.7.2 (2022-12-20)
