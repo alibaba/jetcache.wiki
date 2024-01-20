@@ -1,3 +1,6 @@
+* 2.7.5 (2024-01-20)
+    * optimise for java 21
+    * fix: concurrent problem in DecoderMap. ([#852](https://github.com/alibaba/jetcache/issues/852))
 * 2.7.4 (2023-09-09)
     * improve spring-boot 3 compatibility and use spring-boot3/spring-framework6 as default dependency, remove javax.annotation:javax.annotation-api ([#813](https://github.com/alibaba/jetcache/pull/813) and more)
     * allow custom AutoConfigureBeans [#783](https://github.com/alibaba/jetcache/pull/783)
