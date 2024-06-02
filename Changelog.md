@@ -1,3 +1,9 @@
+* 2.7.6 （2024-6-2）
+    * perf: support jedis cluster pipeline (#866)
+    * perf: improve the performance of jedis batch commands. (#873)
+    * ci: publish Bill of Materials POMs (#877)
+    * fix: SquashedLogger not print Throwable class and message (#888)
+    * update fastjson2 to 2.0.51
 * 2.7.5 (2024-01-20)
     * optimise for java 21
     * fix: concurrent problem in DecoderMap. ([#852](https://github.com/alibaba/jetcache/issues/852))
