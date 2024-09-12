@@ -1,3 +1,7 @@
+* 2.7.7 (2024-09-12)
+    * perf: fix encode/decode performance issue with lettuce (#908)
+    * feat: allow customize CacheNotifyMonitor
+    * fix: concurrent problem in LinkedHashMapCache, affect 2.7.5 and 2.7.6 (#914)
 * 2.7.6 （2024-6-2）
     * perf: support jedis cluster pipeline (#866)
     * perf: improve the performance of jedis batch commands. (#873)
