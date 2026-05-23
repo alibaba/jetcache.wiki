@@ -1,3 +1,18 @@
+* 2.8.0.RC (2026-05-23)
+    * Require Java 17
+    * Upgrade to spring-framework 7.0.7 and spring boot 4.0.6
+    * Upgrade all dependencies to the latest version if possible
+    * Drop fastjson1 and kryo4 support
+    * Add decode filter for security (incompatible)
+    * Improve fastjson2 encoder/decoder, add jackson3 encoder/decoder, yet neither is registered
+    * This version is incompatible with version 2.7. Refer to the compatibility document for details.
+* 2.7.9 (2026-05-20)
+    * add jackson3 support
+    * add useDefaultLocalExpireInMultiLevelCache option to use default local expire time if localExpire is not set and cacheType==BOTH
+    * update spring/spring-boot/spring-data-redis/jedis/lettuce/jackson/slf4j/logback/fastjson2/junit
+* 2.7.8 (2025-04-27)
+    * fix context classloader of jetcache executor
+    * update dependency to spring-framework 6.1.15, spring-boot 3.2.12, lettuce 6.3.2.RELEASE, jedis 5.0.2
 * 2.7.7 (2024-09-12)
     * perf: fix encode/decode performance issue with lettuce (#908)
     * feat: allow customize CacheNotifyMonitor
